@@ -10,10 +10,9 @@ import {
 } from './tokens.js'
 import {
   Banner,
-  Buttons,
+  ComponentMatrix,
   Footer,
   PageMargins,
-  componentCatalog,
 } from './components/index.js'
 
 function copyText(text) {
@@ -71,7 +70,7 @@ function TokenGroup({ title, rows, swatch }) {
 
 function TokensView() {
   return (
-    <main className="page">
+    <main className="page page--tokens">
       <p className="lede">
         Shared foundation tokens from rits_home_v3, rits_news_2, and rits_news_article_v2.
         Click a token to copy its name.
@@ -107,62 +106,46 @@ function TokensView() {
   )
 }
 
-const previews = {
-  banner: Banner,
-  footer: Footer,
-  'page-margins': PageMargins,
-  buttons: Buttons,
-}
-
 function ComponentsView() {
   return (
     <main className="page page--components">
-      <p className="lede">
-        Components copied from rits_home_v3, rits_news_2, and rits_news_article_v2.
-      </p>
-
-      <section>
-        <h2>Components</h2>
-        <div className="component-table-wrap">
-          <table className="component-table">
-            <thead>
-              <tr>
-                <th scope="col">Component</th>
-                <th scope="col">Role</th>
-                <th scope="col">Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              {componentCatalog.map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    <a href={`#${item.id}`}>{item.name}</a>
-                  </td>
-                  <td>{item.role}</td>
-                  <td>
-                    <code>{item.source}</code>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section id="banner" className="component-block component-block--banner">
+        <header className="component-block-head">
+          <h2>Banner</h2>
+          <p className="section-note">
+            Site header with top bar, logo, and nav — preserved as-is from <code>rits_home_v3.html</code>.
+          </p>
+        </header>
+        <div className="component-preview">
+          <Banner />
         </div>
       </section>
 
-      {componentCatalog.map((item) => {
-        const Preview = previews[item.id]
-        return (
-          <section key={item.id} id={item.id} className="component-block">
-            <header className="component-block-head">
-              <h2>{item.name}</h2>
-              <p className="section-note">{item.role}</p>
-            </header>
-            <div className="component-preview">
-              <Preview />
-            </div>
-          </section>
-        )
-      })}
+      <ComponentMatrix />
+
+      <section id="page-margins" className="component-block">
+        <header className="component-block-head">
+          <h2>Page margins</h2>
+          <p className="section-note">
+            Left/right page margins around <code>max-width: 70rem</code> (<code>rits_home_v3 · rits_news_2 · article_v2</code>).
+          </p>
+        </header>
+        <div className="component-preview">
+          <PageMargins />
+        </div>
+      </section>
+
+      <section id="footer" className="component-block">
+        <header className="component-block-head">
+          <h2>Footer</h2>
+          <p className="section-note">
+            Global footer, legal strip, copyright — preserved as-is from <code>rits_home_v3.html</code>.
+          </p>
+        </header>
+        <div className="component-preview">
+          <Footer />
+        </div>
+      </section>
     </main>
   )
 }

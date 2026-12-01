@@ -2,6 +2,7 @@ export { default as Banner } from './Banner.jsx'
 export { default as Footer } from './Footer.jsx'
 export { default as PageMargins } from './PageMargins.jsx'
 export { default as Buttons } from './Buttons.jsx'
+export { default as ComponentMatrix } from './ComponentMatrix.jsx'
 
 export const componentCatalog = [
   {

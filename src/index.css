@@ -97,7 +97,8 @@ button {
 .top-bar-inner {
   max-width: var(--container);
   margin-inline: auto;
-  padding: var(--space-3) var(--gutter);
+  min-height: 3.75rem;
+  padding: var(--space-2) var(--gutter);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -190,19 +191,265 @@ button {
 .page--components {
   max-width: none;
   padding-inline: 0;
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-9);
-}
-
-.page--components > .lede,
-.page--components > section:first-of-type {
-  max-width: var(--container);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-top: var(--space-5);
+  padding-bottom: 0;
 }
 
 .component-block {
   margin-top: var(--space-8);
+}
+
+.component-block--banner {
+  margin-top: 0;
+}
+
+/* ---------- n x m Component Matrix ---------- */
+.matrix-section {
+  max-width: 96rem;
+  margin-inline: auto;
+  margin-top: var(--space-8);
+  padding-inline: var(--gutter);
+}
+
+.matrix-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.matrix-head h2 {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.matrix-head .section-note {
+  margin-bottom: 0;
+}
+
+.matrix-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.matrix-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.matrix-filter-btn:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.matrix-filter-btn.is-active {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.matrix-filter-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.matrix-table-wrap {
+  overflow-x: clip;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.matrix-table thead th {
+  position: sticky;
+  top: calc(3.75rem + 1px);
+  z-index: 4;
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-text);
+  box-shadow: inset 0 -1px 0 var(--color-text);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: middle;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.matrix-table thead th:last-child {
+  border-right: 0;
+}
+
+.matrix-col-meta {
+  width: 18rem;
+}
+
+.matrix-col-populated {
+  width: auto;
+}
+
+.matrix-col-pending {
+  width: 7rem;
+}
+
+@media (max-width: 63.99em) {
+  .matrix-table-wrap {
+    overflow-x: auto;
+  }
+
+  .matrix-table {
+    min-width: 72rem;
+  }
+
+  .matrix-table thead th {
+    position: static;
+  }
+}
+
+.matrix-th-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.matrix-th-inner code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-xs);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.matrix-status {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.matrix-status--populated {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong);
+}
+
+.matrix-status--pending {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.matrix-table tbody th,
+.matrix-table tbody td {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.matrix-table tbody td:last-child {
+  border-right: 0;
+}
+
+.matrix-row-meta {
+  font-weight: var(--weight-regular);
+  background: #faf9fc;
+}
+
+.matrix-row-category {
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brand);
+  margin-bottom: var(--space-1);
+}
+
+.matrix-row-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.matrix-row-selector {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  margin-bottom: var(--space-2);
+}
+
+.matrix-row-specs {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.matrix-row-specs li + li {
+  margin-top: 0.15rem;
+}
+
+.matrix-cell-populated {
+  background: var(--color-bg);
+}
+
+.matrix-cell-merged {
+  background: #fbf9fd;
+}
+
+.matrix-merged-tag {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.matrix-cell-empty {
+  background: #fafafa;
+}
+
+.matrix-cell-pending {
+  color: var(--color-border-strong);
+  font-size: var(--text-sm);
+  text-align: center !important;
+  vertical-align: middle !important;
+  background: #fcfbfd;
 }
 
 /* Footer sits flush under page margins; bg image is 100vw, content max 70rem */
@@ -368,11 +615,12 @@ button {
   margin-bottom: var(--space-7);
 }
 
-section + section {
+.page--tokens section + section {
   margin-top: var(--space-8);
 }
 
-section h2 {
+.page--tokens section h2,
+.component-block-head h2 {
   font-size: var(--text-lg);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;
