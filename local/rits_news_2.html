@@ -162,24 +162,6 @@ section { margin-top: var(--space-7); }
 .story-card .story-title { font-size: var(--text-md); }
 .story-card .excerpt { font-size: var(--text-sm); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* ---------- 4. Collections ---------- */
-.collections { background: var(--color-surface); padding-block: var(--space-6); margin-top: var(--space-8); }
-.collections .section-title { border-bottom-color: var(--color-brand); }
-.collection-list { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
-@media (min-width: 40em) { .collection-list { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 64em) { .collection-list { grid-template-columns: repeat(4, 1fr); } }
-.collection-btn {
-  width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: var(--space-1);
-  padding: var(--space-4); background: var(--color-bg); border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-brand); border-radius: var(--radius); cursor: pointer;
-}
-.collection-btn:hover { border-color: var(--color-brand); }
-.collection-btn[aria-pressed="true"] { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); border-left-color: #fff; }
-.collection-btn[aria-pressed="true"] .c-desc, .collection-btn[aria-pressed="true"] .c-count { color: var(--color-on-brand-muted); }
-.collection-btn .c-name { font-weight: var(--weight-bold); font-size: var(--text-base); }
-.collection-btn .c-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
-.collection-btn .c-count { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-brand); margin-top: auto; padding-top: var(--space-2); }
-
 /* ---------- 2. Latest list ---------- */
 .latest-item { display: grid; gap: var(--space-4); grid-template-columns: 1fr; padding-block: var(--space-5); border-bottom: 1px solid var(--color-border); }
 .latest-item:first-child { padding-top: 0; }
@@ -395,14 +377,6 @@ body[data-path="/"] .Header__HeaderBg-sc-954rq4-8{height:493px;}
       <div class="story-row" id="story-row"></div>
     </section>
   </div>
-
-  <!-- Collections -->
-  <section class="collections" aria-labelledby="col-h">
-    <div class="container">
-      <h2 class="section-title" id="col-h">Browse collections</h2>
-      <ul class="collection-list" id="collection-list"></ul>
-    </div>
-  </section>
 
   <!-- Latest -->
   <div class="container">
@@ -676,7 +650,7 @@ const TOTAL_POSTS = 607, TOTAL_PAGES = 51, PER_PAGE = 12, CURRENT_PAGE = 1;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const colName = id => (COLLECTIONS.find(c => c.id === id) || {}).name || id;
-const state = { q: "", category: "", year: "", sort: "newest", collection: "" };
+const state = { q: "", category: "", year: "", sort: "newest" };
 
 const thumb = (p) => `<div class="thumb"><img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty');this.remove()"></div>`;
 const dateEl = p => `<time datetime="${esc(p.date)}">${esc(p.dateLabel)}</time>`;
@@ -716,16 +690,6 @@ function renderLatest(p) {
   </article>`;
 }
 
-function renderCollections() {
-  $("#collection-list").innerHTML = COLLECTIONS.map(c => {
-    const n = POSTS.filter(p => p.collections.includes(c.id)).length;
-    const on = state.collection === c.id;
-    return `<li><button type="button" class="collection-btn" data-col="${c.id}" aria-pressed="${on}">
-      <span class="c-name">${esc(c.name)}</span><span class="c-desc">${esc(c.desc)}</span>
-      <span class="c-count">${n} ${n === 1 ? "story" : "stories"}${on ? " · selected" : ""}</span></button></li>`;
-  }).join("");
-}
-
 /* ---------- pagination (5: labeled landmark, real links, aria-current) ---------- */
 function renderPagination() {
   const page = CURRENT_PAGE, last = TOTAL_PAGES;
@@ -743,13 +707,12 @@ function renderPagination() {
 }
 
 /* ---------- main render ---------- */
-function isFiltering() { return !!(state.q || state.category || state.year || state.collection || state.sort !== "newest"); }
+function isFiltering() { return !!(state.q || state.category || state.year || state.sort !== "newest"); }
 function matches(p) {
   const q = state.q.trim().toLowerCase();
   if (q && !(p.title + " " + p.excerpt + " " + p.source).toLowerCase().includes(q)) return false;
   if (state.category && p.category !== state.category) return false;
   if (state.year && p.date.slice(0, 4) !== state.year) return false;
-  if (state.collection && !p.collections.includes(state.collection)) return false;
   return true;
 }
 function render() {
@@ -775,14 +738,13 @@ function render() {
   } else {
     const hits = sorted.filter(matches);
     $("#curated").hidden = true;
-    $("#latest-h").textContent = state.collection ? colName(state.collection) : "Results";
+    $("#latest-h").textContent = "Results";
     $("#latest-list").innerHTML = hits.length ? hits.map(renderLatest).join("")
-      : `<p class="empty">No stories match these filters. Try clearing the search or choosing another collection.</p>`;
+      : `<p class="empty">No stories match these filters. Try clearing the search or choosing another option.</p>`;
     $("#pagination").hidden = true;
     $("#result-meta").textContent = `${hits.length} ${hits.length === 1 ? "story matches" : "stories match"} your filters.`;
     announce = `${hits.length} ${hits.length === 1 ? "story" : "stories"} found.`;
   }
-  renderCollections();
   $("#live").textContent = announce;
 }
 
@@ -791,12 +753,6 @@ $("#f-q").addEventListener("input", e => { state.q = e.target.value; render(); }
 $("#f-cat").addEventListener("change", e => { state.category = e.target.value; render(); });
 $("#f-year").addEventListener("change", e => { state.year = e.target.value; render(); });
 $("#f-sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
-$("#collection-list").addEventListener("click", e => {
-  const b = e.target.closest("[data-col]"); if (!b) return;
-  state.collection = state.collection === b.dataset.col ? "" : b.dataset.col;
-  render();
-  const again = $(`[data-col="${b.dataset.col}"]`); if (again) again.focus();   // keep keyboard focus after re-render
-});
 /* ---------- original header behaviour (hamburger, search overlay, All NYU overlay) ---------- */
 (function () {
   const q = s => document.querySelector(s);

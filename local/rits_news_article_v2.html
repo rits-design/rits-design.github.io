@@ -169,22 +169,6 @@ section { margin-top: var(--space-7); }
 .story-card .excerpt { font-size: var(--text-sm); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- 4. Collections ---------- */
-.collections { background: var(--color-surface); padding-block: var(--space-6); margin-top: var(--space-8); }
-.collections .section-title { border-bottom-color: var(--color-brand); }
-.collection-list { display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
-@media (min-width: 40em) { .collection-list { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 64em) { .collection-list { grid-template-columns: repeat(4, 1fr); } }
-.collection-btn {
-  width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; gap: var(--space-1);
-  padding: var(--space-4); background: var(--color-bg); border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-brand); border-radius: var(--radius); cursor: pointer;
-}
-.collection-btn:hover { border-color: var(--color-brand); }
-.collection-btn[aria-pressed="true"] { background: var(--color-brand); color: var(--color-on-brand); border-color: var(--color-brand); border-left-color: #fff; }
-.collection-btn[aria-pressed="true"] .c-desc, .collection-btn[aria-pressed="true"] .c-count { color: var(--color-on-brand-muted); }
-.collection-btn .c-name { font-weight: var(--weight-bold); font-size: var(--text-base); }
-.collection-btn .c-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
-.collection-btn .c-count { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-brand); margin-top: auto; padding-top: var(--space-2); }
 
 /* ---------- 2. Latest list ---------- */
 .latest-item { display: grid; gap: var(--space-4); grid-template-columns: 1fr; padding-block: var(--space-5); border-bottom: 1px solid var(--color-border); }

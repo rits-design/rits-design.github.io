@@ -1,6 +1,6 @@
 export const colors = [
   { token: '--color-brand', value: '#57068C', note: 'NYU violet' },
-  { token: '--color-brand-strong', value: '#3F0468', note: 'Hover / pressed' },
+  { token: '--color-brand-strong', value: '#3F0468', note: 'Hover / pressed / focus' },
   { token: '--color-brand-tint', value: '#F4EEF9', note: 'Soft violet surface' },
   { token: '--color-on-brand', value: '#FFFFFF', note: 'Text on brand' },
   { token: '--color-on-brand-muted', value: '#E6D9F2', note: 'Secondary text on violet (≥ 7:1)' },
@@ -10,7 +10,6 @@ export const colors = [
   { token: '--color-border-strong', value: '#8A8596', note: 'Form-control borders (≥ 3:1)' },
   { token: '--color-text', value: '#1B1A20', note: 'Body text' },
   { token: '--color-text-muted', value: '#55525F', note: 'Secondary text (≥ 7:1 on white)' },
-  { token: '--color-focus', value: '#0B5FFF', note: 'Focus ring' },
   { token: '--color-placeholder', value: '#2A1A3B', note: 'Image fallback' },
 ]
 
@@ -18,13 +17,13 @@ export const typography = {
   families: [
     {
       token: '--font-sans',
-      value: '"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
-      note: 'Primary UI and body',
+      value: '"Perstare", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+      note: 'NYU Perstare primary; system and CJK fallbacks',
     },
     {
       token: '--font-serif',
-      value: 'Georgia, "Times New Roman", "Songti SC", serif',
-      note: 'Declared in foundation',
+      value: '"Perstare", Georgia, "Times New Roman", "Songti SC", serif',
+      note: 'NYU Perstare primary; serif and CJK fallbacks',
     },
   ],
   scale: [
@@ -86,7 +85,7 @@ export const visual = [
   { token: 'border-4', value: '4px', note: 'Brand accent bars' },
   {
     token: 'focus',
-    value: '3px solid var(--color-focus)',
+    value: '3px solid var(--color-brand-strong)',
     note: 'outline-offset: 2px',
   },
   { token: 'shadow', value: 'none', note: 'No elevation system in foundation' },

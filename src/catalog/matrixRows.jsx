@@ -2,6 +2,7 @@ import { useState } from 'react'
 import footerHtml from '../components/footer.html?raw'
 import './ritsHomeV3.css'
 import './ritsNews2.css'
+import './aiCommons.css'
 
 const psbMatch = footerHtml.match(/src="(data:image\/png;base64,[^"]+)"/)
 const PSB_ICON_SRC = psbMatch ? psbMatch[1] : ''
@@ -165,41 +166,11 @@ function AllNyuOverlayPreview() {
   )
 }
 
-function CollectionBtnSpecimen() {
-  const [selected, setSelected] = useState('agents-tooling')
-  const items = [
-    { id: 'model-releases', name: 'Model releases', desc: 'New frontier and mid-tier models, and how they rank.', count: 4 },
-    { id: 'agents-tooling', name: 'Agents & tooling', desc: 'Agent runtimes, APIs, and the safety stack around them.', count: 4 },
-  ]
-  return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', gap: '0.75rem' }}>
-      {items.map((item) => {
-        const on = selected === item.id
-        return (
-          <button
-            key={item.id}
-            type="button"
-            className="collection-btn"
-            aria-pressed={on}
-            onClick={() => setSelected(on ? '' : item.id)}
-          >
-            <span className="c-name">{item.name}</span>
-            <span className="c-desc">{item.desc}</span>
-            <span className="c-count">
-              {item.count} stories{on ? ' · selected' : ''}
-            </span>
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 export const FILE_COLUMNS = [
   { id: 'rits_home_v3', label: 'rits_home_v3.html', status: 'populated' },
   { id: 'rits_news_2', label: 'rits_news_2.html', status: 'populated' },
-  { id: 'rits_news_article_v2', label: 'rits_news_article_v2.html', status: 'pending' },
-  { id: 'mock_index', label: 'mock_index.html', status: 'pending' },
+  { id: 'rits_news_article_v2', label: 'rits_news_article_v2.html', status: 'populated' },
+  { id: 'ai_commons', label: 'ai_commons', status: 'populated' },
 ]
 
 export const CATEGORIES = [
@@ -219,6 +190,7 @@ export const matrixRows = [
   // =========================================================================
   {
     id: 'btn-light',
+    specCopied: true,
     category: 'Buttons',
     name: 'CTA Button — Light (`.btn.btn-light`)',
     selector: 'a.btn.btn-light',
@@ -229,17 +201,18 @@ export const matrixRows = [
       'bg: #fff · color: #57068C · weight: 700',
       'hover: bg #F4EEF9 · color #3F0468',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="brand">
         <a className="btn btn-light" href="#book" onClick={noop}>
-          Book a consultation / Subscribe to RSS
+          Subscribe to RSS / Book a consultation
         </a>
       </StageV3>
     ),
   },
   {
     id: 'btn-ghost',
+    specCopied: true,
     category: 'Buttons',
     name: 'CTA Button — Ghost (`.btn.btn-ghost`)',
     selector: 'a.btn.btn-ghost',
@@ -250,7 +223,7 @@ export const matrixRows = [
       'bg: transparent · color: #fff · weight: 700',
       'hover: bg rgba(255,255,255,0.12)',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="brand">
         <a className="btn btn-ghost" href="#contact" onClick={noop}>
@@ -261,6 +234,7 @@ export const matrixRows = [
   },
   {
     id: 'btn-primary-secondary-css',
+    specCopied: true,
     category: 'Buttons',
     name: 'Button — Primary & Secondary (CSS-only in `<style>`)',
     selector: '.btn.btn-primary / .btn.btn-secondary',
@@ -287,14 +261,23 @@ export const matrixRows = [
   {
     id: 'btn-all-nyu',
     category: 'Buttons',
-    name: 'Topbar Button — "All NYU" (`display: inline-flex`)',
-    selector: 'nav.kTxAEr > button.bHrgUf (rits_home_v3)',
+    name: 'Topbar Button — "All NYU"',
+    selector: 'nav.kTxAEr > button.bHrgUf',
     specs: [
       'outer height: 36px · padding: 0 8px · bg: #fff',
-      'inner: display inline-flex · align-items center · padding 0 0.5rem',
-      '.hXTHVZ: inline-block · vertical-align middle · color inherit',
+      'button padding: 0 0.5rem',
       'hover: bg #57068c · color #fff',
     ],
+    mergeAll: true,
+    sharedSpecimen: (
+      <StageV3 variant="topbar">
+        <div className="legacy-atom">
+          <nav className="kTxAEr" style={{ border: '1px solid #D9D6E0' }}>
+            <button type="button" className="bHrgUf"><i className="hXTHVZ" /><span>All NYU</span></button>
+          </nav>
+        </div>
+      </StageV3>
+    ),
     rits_home_v3: (
       <StageV3 variant="topbar">
         <div className="legacy-atom">
@@ -307,35 +290,19 @@ export const matrixRows = [
         </div>
       </StageV3>
     ),
-    rits_news_2: null,
-  },
-  {
-    id: 'n2-btn-all-nyu',
-    category: 'Buttons',
-    name: 'Topbar Button — "All NYU" (legacy block, no `inline-flex`)',
-    selector: 'nav.kTxAEr > button.bHrgUf (rits_news_2)',
-    specs: [
-      'rits_news_2 omits display: inline-flex; align-items: center on .bHrgUf',
-      '.hXTHVZ omits inline-block / vertical-align: middle / color: inherit',
-      'Same outer .kTxAEr (height 36px, padding 0 8px)',
-    ],
-    rits_home_v3: null,
     rits_news_2: (
       <StageV3 variant="topbar">
         <div className="legacy-atom">
           <nav className="kTxAEr" style={{ border: '1px solid #D9D6E0' }}>
-            <button
-              type="button"
-              className="bHrgUf"
-              style={{ display: 'inline-block' }}
-            >
-              <i className="hXTHVZ" style={{ verticalAlign: 'baseline' }} />
+            <button type="button" className="bHrgUf">
+              <i className="hXTHVZ" />
               <span>All NYU</span>
             </button>
           </nav>
         </div>
       </StageV3>
     ),
+    rits_news_article_v2: <StageN2 variant="topbar"><nav className="kTxAEr"><button type="button" className="bHrgUf"><i className="hXTHVZ" /><span>All NYU</span></button></nav></StageN2>,
   },
   {
     id: 'btn-search-trigger',
@@ -347,7 +314,7 @@ export const matrixRows = [
       'line-height: 2.4rem · text-align: center',
       'hover: bg #57068c · color #fff',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="topbar">
         <SearchTriggerSpecimen />
@@ -364,7 +331,7 @@ export const matrixRows = [
       '2 spans (.lfEjNp / .cIdjlv): left 15px · 22px × 2px #fff · translateY(±3px)',
       'hover: bars #999 · .open: rotate(90deg) + rotate(±45deg)',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="header-dark">
         <HamburgerSpecimen />
@@ -381,7 +348,7 @@ export const matrixRows = [
       'font-size: 30px · line-height: 1 · color: #fff',
       'background: none · border: 0 · SVG 1em × 1em',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="header-dark">
         <button type="button" className="overlay-close-preview" aria-label="Close overlay preview">
@@ -402,24 +369,6 @@ export const matrixRows = [
           </svg>
         </button>
       </StageV3>
-    ),
-  },
-  {
-    id: 'n2-collection-btn',
-    category: 'Buttons',
-    name: 'Collection Filter Card Button (`button.collection-btn`)',
-    selector: 'button.collection-btn (default & [aria-pressed="true"])',
-    specs: [
-      'padding: 16px · bg: #fff · border: 1px #D9D6E0 · border-left: 4px #57068C · radius: 4px',
-      'hover: border-color #57068C',
-      'pressed: bg #57068C · color #fff · border-left-color #fff',
-      '.c-name 17px bold · .c-desc 15px muted · .c-count 13px #57068C',
-    ],
-    rits_home_v3: null,
-    rits_news_2: (
-      <StageN2 variant="surface">
-        <CollectionBtnSpecimen />
-      </StageN2>
     ),
   },
   {
@@ -466,7 +415,7 @@ export const matrixRows = [
       'bg: #1B1A20 · color: #fff · radius: 4px',
       'padding: 12px 16px · font-weight: 600',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3>
         <a className="skip-link is-preview-visible" href="#main" onClick={noop}>
@@ -485,7 +434,7 @@ export const matrixRows = [
       'text-underline-offset: 0.18em',
       'hover: #3F0468 · underline-thickness: 2px',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3>
         <a href="#base" onClick={noop}>
@@ -503,7 +452,7 @@ export const matrixRows = [
       'font-family: Perstare · 16px · color: #656565',
       'margin-left: 30px · target="_blank"',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="topbar">
         <div className="legacy-atom bxFdKa" style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
@@ -515,62 +464,23 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'href-header-nav-active',
-    category: 'Hrefs / Links',
-    name: 'Header Nav Link — Active w/ White Underline (`rits_home_v3`)',
-    selector: 'a.dqctpZ[aria-current="page"] (L292 rule present)',
-    specs: [
-      'font-family: Perstare · weight: 600 · color: #fff',
-      'padding: 0.5rem 0 · border-bottom: 2px solid #fff',
-    ],
-    rits_home_v3: (
-      <StageV3 variant="header-dark">
-        <div className="legacy-atom">
-          <a className="dqctpZ" aria-current="page" href="#home" onClick={noop}>
-            RITS Home
-          </a>
-        </div>
-      </StageV3>
-    ),
-    rits_news_2: null,
-  },
-  {
-    id: 'n2-href-header-nav-active',
-    category: 'Hrefs / Links',
-    name: 'Header Nav Link — Active w/o Underline Rule (`rits_news_2`)',
-    selector: 'a.dqctpZ[aria-current="page"] (CSS rule omitted)',
-    specs: [
-      'Has aria-current="page" in DOM on "News"',
-      'Omits [aria-current="page"] { border-bottom-color: #fff } rule',
-      'Renders border-bottom: 2px solid transparent until hover',
-    ],
-    rits_home_v3: null,
-    rits_news_2: (
-      <StageN2 variant="header-dark">
-        <div className="legacy-atom">
-          <a className="dqctpZ" aria-current="page" href="#news" onClick={noop}>
-            News
-          </a>
-        </div>
-      </StageN2>
-    ),
-  },
-  {
     id: 'href-header-nav-default',
     category: 'Hrefs / Links',
-    name: 'Header Nav Link — Default (`.dqctpZ`)',
-    selector: 'a.dqctpZ',
+    name: 'Header Navigation Links — Default, Hover and Active',
+    selector: 'a.dqctpZ (default / :hover / [aria-current="page"])',
     specs: [
       'font-family: Perstare · weight: 600 · color: #fff',
       'padding: 0.5rem 0 · border-bottom: 2px solid transparent',
-      'hover: border-bottom: 2px solid #fff',
+      'hover and active: white 2px bottom border',
+      'four site links shown together in one specimen',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="header-dark">
         <div className="legacy-atom" style={{ display: 'flex', gap: '1rem' }}>
-          <a className="dqctpZ" href="#news" onClick={noop}>News</a>
-          <a className="dqctpZ" href="#contact" onClick={noop}>Contact</a>
+          <a className="dqctpZ" href="#home" onClick={noop}>RITS Home</a>
+          <a className="dqctpZ" href="#news" onClick={noop} style={{ borderBottomColor: '#fff' }}>News (hover)</a>
+          <a className="dqctpZ" href="#contact" onClick={noop} aria-current="page">Contact (active)</a>
           <a className="dqctpZ" href="#about" onClick={noop}>About RITS</a>
         </div>
       </StageV3>
@@ -585,7 +495,7 @@ export const matrixRows = [
       'font-size: 21px · weight: 300 · color: #fff',
       'display: block · line-height: 2 (inherited from .bLozBb)',
     ],
-    mergeHomeAndNews: true,
+    mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="header-dark">
         <div className="overlay-backdrop-sample">
@@ -817,25 +727,6 @@ export const matrixRows = [
     rits_news_2: null,
   },
   {
-    id: 'text-cta-h2-p',
-    category: 'Texts & Headings',
-    name: 'CTA Heading (`h2`) & Copy (`p`)',
-    selector: '.cta h2 / .cta p',
-    specs: [
-      'h2: 25px (1.5625rem) · weight: 700 · leading: 1.2 · #fff',
-      'p: 17px (1.0625rem) · leading: 1.6 · #E6D9F2 · margin-top: 8px · max-width: 40rem',
-    ],
-    mergeHomeAndNews: true,
-    sharedSpecimen: (
-      <StageV3 variant="brand">
-        <div className="cta-specimen" style={{ padding: 0 }}>
-          <h2>Have a project in mind?</h2>
-          <p>From a quick question to a semester-long collaboration, RITS can help you find the right tool, space, or specialist.</p>
-        </div>
-      </StageV3>
-    ),
-  },
-  {
     id: 'text-overlay-dash-headings',
     category: 'Texts & Headings',
     name: 'Overlay Dash Headings (`.iMOvxx` & `.hmToZr` + `.jVknek`)',
@@ -881,22 +772,16 @@ export const matrixRows = [
   {
     id: 'n2-text-section-title',
     category: 'Texts & Headings',
-    name: 'Section Title (`h2.section-title` — Dark vs Brand Underline)',
-    selector: 'h2.section-title / .collections h2.section-title',
+    name: 'Section Title (`h2.section-title`)',
+    selector: 'h2.section-title',
     specs: [
       'font-size: 20px (1.25rem) · leading: 1.2 · padding-bottom: 12px · margin-bottom: 24px',
-      'Default (#top-h, #row-h, #latest-h): border-bottom 2px solid #1B1A20',
-      'Collections (#col-h): border-bottom 2px solid #57068C',
+      'border-bottom: 2px solid #1B1A20',
     ],
     rits_home_v3: null,
     rits_news_2: (
       <StageN2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h2 className="section-title" style={{ marginBottom: 0 }}>Top story</h2>
-          <h2 className="section-title" style={{ borderBottomColor: 'var(--color-brand)', marginBottom: 0 }}>
-            Browse collections
-          </h2>
-        </div>
+        <h2 className="section-title" style={{ marginBottom: 0 }}>Top story</h2>
       </StageN2>
     ),
   },
@@ -968,7 +853,7 @@ export const matrixRows = [
     rits_news_2: (
       <StageN2>
         <p className="empty" style={{ paddingBlock: '0.5rem' }}>
-          No stories match these filters. Try clearing the search or choosing another collection.
+          No stories match these filters. Try clearing the search or choosing another option.
         </p>
       </StageN2>
     ),
@@ -1048,126 +933,29 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'n2-dd-search-field',
+    id: 'n2-dropdown',
+    specCopied: true,
     category: 'Dropdowns & Overlays',
-    name: 'Toolbar Search Input (`.field.field-search input[type="search"]`)',
-    selector: '.field.field-search > label + input#f-q',
-    specs: [
-      'label: 13px · weight 600 · uppercase · tracking 0.06em · #55525F · margin-bottom 4px',
-      'input: min-height 44px · padding 0 12px · border 1px #8A8596 · radius 4px · 15px',
-      'placeholder: #55525F (opacity 1)',
-    ],
+    name: 'Custom Dropdown',
+    selector: '.custom-dropdown / [aria-expanded] / .dropdown-menu',
+    specs: ['custom trigger button with selected value and chevron', 'floating menu with selectable option rows and active state', 'replaces native select controls in the catalog specimen'],
     rits_home_v3: null,
-    rits_news_2: (
-      <StageN2>
-        <div className="field field-search">
-          <label htmlFor="demo-f-q">Search</label>
-          <input id="demo-f-q" type="search" placeholder="Search by title, content, or source" />
-        </div>
-      </StageN2>
-    ),
+    rits_news_2: <StageN2><div className="custom-dropdown-specimen"><button type="button" aria-expanded="true" className="custom-dropdown-trigger">Category <span>AI</span><span aria-hidden="true">⌄</span></button><div className="custom-dropdown-menu" role="listbox" aria-label="Category"><button type="button" role="option" aria-selected="true">AI</button><button type="button" role="option" aria-selected="false">Emerging Technologies</button><button type="button" role="option" aria-selected="false">Workshops</button></div></div></StageN2>,
   },
   {
-    id: 'n2-dd-select-field',
+    id: 'n2-search-bar',
+    specCopied: true,
     category: 'Dropdowns & Overlays',
-    name: 'Toolbar Select Dropdowns (`.field select` — Category, Year, Sort)',
-    selector: '.field > label + select (#f-cat, #f-year, #f-sort)',
-    specs: [
-      'label: 13px · weight 600 · uppercase · tracking 0.06em · #55525F',
-      'select: width 100% · min-height 44px · padding 0 12px · border 1px #8A8596 · radius 4px · 15px',
-    ],
+    name: 'Search Bar',
+    selector: '.custom-search / input[type="search"] / button',
+    specs: ['single search field with leading search icon and clear action', 'full-width responsive control with visible focus treatment', 'kept separate from the custom dropdown component'],
     rits_home_v3: null,
-    rits_news_2: (
-      <StageN2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(8rem, 1fr))', gap: '0.75rem' }}>
-          <div className="field">
-            <label htmlFor="demo-f-cat">Category</label>
-            <select id="demo-f-cat" defaultValue="">
-              <option value="">All categories</option>
-              <option>AI</option>
-              <option>Data and Digital Scholarship Services</option>
-              <option>Emerging Technologies</option>
-              <option>Space Use</option>
-              <option>Workshops</option>
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="demo-f-year">Year</label>
-            <select id="demo-f-year" defaultValue="">
-              <option value="">All years</option>
-              <option>2026</option>
-              <option>2025</option>
-              <option>2024</option>
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="demo-f-sort">Sort</label>
-            <select id="demo-f-sort" defaultValue="newest">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
-          </div>
-        </div>
-      </StageN2>
-    ),
-  },
-  {
-    id: 'n2-dd-toolbar',
-    category: 'Dropdowns & Overlays',
-    name: 'Search & Filter Toolbar (`form.toolbar`)',
-    selector: 'form.toolbar',
-    specs: [
-      'grid · gap: 12px (--space-3) · padding-bottom: 24px · border-bottom: 1px #D9D6E0',
-      'mobile: 1fr · @40em: repeat(3, 1fr) w/ .field-search 1/-1 · @64em: 2fr 1fr 1fr 1fr',
-    ],
-    rits_home_v3: null,
-    rits_news_2: (
-      <StageN2>
-        <form className="toolbar" onSubmit={noop} style={{ gridTemplateColumns: '2fr 1fr 1fr 1fr' }}>
-          <div className="field">
-            <label htmlFor="tb-q">Search</label>
-            <input id="tb-q" type="search" placeholder="Search…" />
-          </div>
-          <div className="field">
-            <label htmlFor="tb-c">Category</label>
-            <select id="tb-c"><option>All categories</option></select>
-          </div>
-          <div className="field">
-            <label htmlFor="tb-y">Year</label>
-            <select id="tb-y"><option>All years</option></select>
-          </div>
-          <div className="field">
-            <label htmlFor="tb-s">Sort</label>
-            <select id="tb-s"><option>Newest first</option></select>
-          </div>
-        </form>
-      </StageN2>
-    ),
+    rits_news_2: <StageN2><div className="custom-search-specimen"><label htmlFor="catalog-news-search">Search news</label><div className="custom-search"><span aria-hidden="true">⌕</span><input id="catalog-news-search" type="search" placeholder="Search by title, content, or source" /><button type="button" aria-label="Clear search">×</button></div></div></StageN2>,
   },
 
   // =========================================================================
   // DIVS, CARDS & PADDINGS
   // =========================================================================
-  {
-    id: 'div-container',
-    category: 'Divs, Cards & Paddings',
-    name: 'Page Margin Container (`.container`)',
-    selector: 'div.container',
-    specs: [
-      'width: 100% · max-width: 70rem (1120px) · margin-inline: auto',
-      'padding-inline: 16px (--space-4) -> 24px (--space-5) at >=48em',
-    ],
-    mergeHomeAndNews: true,
-    sharedSpecimen: (
-      <StageV3>
-        <div style={{ background: 'rgba(87,6,140,0.08)', paddingInline: '1.5rem', border: '1px dashed #57068C' }}>
-          <div style={{ background: '#fff', padding: '0.75rem', borderInline: '1px dashed #8A8596', fontSize: '0.8125rem' }}>
-            Inner content (max-width: 70rem / 1120px; side gutter: 16px mobile / 24px ≥768px)
-          </div>
-        </div>
-      </StageV3>
-    ),
-  },
   {
     id: 'div-hero-copy',
     category: 'Divs, Cards & Paddings',
@@ -1382,62 +1170,30 @@ export const matrixRows = [
   {
     id: 'div-cta-band',
     category: 'Divs, Cards & Paddings',
-    name: 'Home CTA Band (`section.cta.cta--home` — `margin-top: 0`)',
-    selector: 'section.cta.cta--home > .container',
+    name: 'CTA Band',
+    selector: 'section CTA treatments · Home / News / AI Commons',
     specs: [
       'margin-top: 0 (overrides .cta 64px) · bg: #57068C',
       'padding-block: 48px (--space-7)',
       'grid: 1fr -> 1fr auto at >=48em · gap: 16px -> 32px',
     ],
-    rits_home_v3: (
-      <StageV3 variant="flush">
-        <section className="cta-specimen">
-          <div className="cta-specimen-grid">
-            <div>
-              <h2>Have a project in mind?</h2>
-              <p>From a quick question to a semester-long collaboration, RITS can help you find the right tool, space, or specialist.</p>
-            </div>
-            <div className="cta-actions">
-              <a className="btn btn-light" href="#consult" onClick={noop}>Book a consultation</a>
-              <a className="btn btn-ghost" href="#contact" onClick={noop}>Contact RITS</a>
-            </div>
-          </div>
-        </section>
-      </StageV3>
-    ),
-    rits_news_2: null,
-  },
-  {
-    id: 'n2-div-cta-band',
-    category: 'Divs, Cards & Paddings',
-    name: 'News CTA Band (`section.cta` — `margin-top: 4rem / 64px`)',
-    selector: 'section.cta > .container',
-    specs: [
-      'margin-top: 4rem (64px) vs 0 on rits_home_v3',
-      'bg: #57068C · padding-block: 48px (--space-7)',
-      'grid: 1fr -> 1fr auto at >=48em · gap: 16px -> 32px',
-    ],
     rits_home_v3: null,
-    rits_news_2: (
-      <StageN2 variant="flush">
-        <div style={{ paddingTop: '1.5rem', background: '#F6F5F8' }}>
-          <div style={{ fontSize: '0.6875rem', color: '#55525F', paddingInline: '1rem', paddingBottom: '0.5rem' }}>
-            ↑ margin-top: 4rem (64px) above band
-          </div>
-          <section className="cta-news">
-            <div className="cta-news-grid">
-              <div>
-                <h2>Never miss a RITS update</h2>
-                <p>Subscribe to the RSS feed for AI, emerging technology, and digital scholarship news curated for the NYU Shanghai community.</p>
-              </div>
-              <div className="cta-actions">
-                <a className="btn btn-light" href="#rss" onClick={noop}>Subscribe to RSS</a>
-                <a className="btn btn-ghost" href="#contact" onClick={noop}>Contact RITS</a>
-              </div>
-            </div>
+    rits_news_2: null,
+    rits_news_article_v2: null,
+    ai_commons: null,
+    mergeAllFiles: true,
+    sharedSpecimen: (
+      <div className="cta-treemap">
+        <StageV3 variant="flush">
+          <section className="cta-specimen">
+            <div className="cta-specimen-grid"><div><p className="matrix-example-label">Example 1 · Home CTA</p><h2>Have a project in mind?</h2><p>RITS can help you find the right tool, space, or specialist.</p></div><div className="cta-actions"><a className="btn btn-light" href="#consult" onClick={noop}>Book a consultation</a><a className="btn btn-ghost" href="#contact" onClick={noop}>Contact RITS</a></div></div>
           </section>
-        </div>
-      </StageN2>
+        </StageV3>
+        <StageN2 variant="flush">
+          <section className="cta-news"><div className="cta-news-grid"><div><p className="matrix-example-label">Example 2 · News + Article CTA</p><h2>Never miss a RITS update</h2><p>Subscribe to the RSS feed for AI, emerging technology, and digital scholarship news curated for the NYU Shanghai community.</p></div><div className="cta-actions"><a className="btn btn-light" href="#rss" onClick={noop}>Subscribe to RSS</a><a className="btn btn-ghost" href="#contact" onClick={noop}>Contact RITS</a></div></div></section>
+        </StageN2>
+        <div className="air-commons-specimen"><p className="matrix-example-label">Example 3 · AI Commons Help and Contact</p><section className="air-contact"><div><span className="air-eyebrow"><span className="air-slash" />Help &amp; Contact</span><h3>Not sure where to start?</h3><p>RITS can point you to the right resource, workshop, or person. Questions about AI in a course are welcome.</p></div><div className="air-contact-buttons"><a className="air-btn air-btn-inverse" href="mailto:shanghai.genai@nyu.edu">Email shanghai.genai@nyu.edu</a></div></section></div>
+      </div>
     ),
   },
   {
@@ -1500,26 +1256,6 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'n2-div-collections-band',
-    category: 'Divs, Cards & Paddings',
-    name: 'Collections Band (`section.collections > .collection-list`)',
-    selector: 'section.collections / ul.collection-list',
-    specs: [
-      'bg: #F6F5F8 (--color-surface) · padding-block: 32px · margin-top: 64px',
-      'h2.section-title w/ border-bottom-color: #57068C',
-      'grid: 1fr -> 2 cols @40em -> 4 cols @64em · gap: 12px',
-    ],
-    rits_home_v3: null,
-    rits_news_2: (
-      <StageN2 variant="flush">
-        <section className="collections" style={{ paddingInline: '1rem' }}>
-          <h2 className="section-title" style={{ marginBottom: '1rem' }}>Browse collections</h2>
-          <CollectionBtnSpecimen />
-        </section>
-      </StageN2>
-    ),
-  },
-  {
     id: 'n2-div-latest-list',
     category: 'Divs, Cards & Paddings',
     name: 'Latest List Items (`article.latest-item` — First vs Standard)',
@@ -1559,7 +1295,94 @@ export const matrixRows = [
       </StageN2>
     ),
   },
-
+  // ARTICLE PAGE COMPONENTS — specimens transcribed from rits_news_article_v2.html
+  {
+    id: 'article-story-header', category: 'Texts & Headings', name: 'Article Header and Metadata', selector: '.story-head / .story-headline / .story-meta',
+    specs: ['story-head max-width: 48rem', 'headline: 31px, 39px at 48em; line-height 1.2; tracking -0.015em', 'meta: top rule, 16px top padding, 15px text; byline weight 600'],
+    rits_home_v3: null, rits_news_2: <StageN2><header className="page-head"><h1>News</h1><p className="meta">Research, technology and digital scholarship</p></header></StageN2>,
+    rits_news_article_v2: <StageN2><article className="story"><header className="story-head"><p className="kicker"><span className="badge">Intermediate</span><span className="source">AI</span></p><h1 className="story-headline">DeepSeek Harness v0.2 Ships as a Desktop App for macOS and Windows</h1><div className="story-meta"><p><time dateTime="2026-09-30">September 30, 2026</time></p><p className="meta-sep" aria-hidden="true">·</p><p className="byline"><a href="#byline" onClick={noop}>Provided by Utku Ege Tuluk<span className="visually-hidden"> (opens in a new tab)</span></a></p></div><ul className="tags" aria-label="Tags"><li className="tag">agentic ai</li><li className="tag">ai agents</li><li className="tag">deepseek</li><li className="tag">open source</li></ul></header></article></StageN2>,
+  },
+  {
+    id: 'article-body-prose', category: 'Texts & Headings', name: 'Article Prose — Lead, Headings, Lists and Inline Code', selector: '.story-body.prose',
+    specs: ['body max-width 42rem; following siblings margin-top 16px', 'Heading 1: 39px/1.2; Subheading 1 lead: 20px/1.55', 'Body descriptions: 17px/1.7; section headings: 25px then 20px', 'lists use spaced rows; inline code: monospace 0.88em with surface, border and 4px radius'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><div className="story-body prose"><h1>Heading 1</h1><p className="lead">Subheading 1</p><p>Body 1 / description 1</p><h2>Heading 2</h2><p>Body 2 / description 2</p><ul><li>List item</li></ul><code>Inline code</code></div></StageN2>,
+  },
+  {
+    id: 'article-figure-caption', category: 'Badges, Media & Icons', name: 'Article Figure, Image and Caption', selector: '.prose figure / figure img / figcaption',
+    specs: ['figure margin-block 24px; images full width, auto height, 4px radius', 'caption margin-top 8px, 13px muted', '.is-empty figure hidden; image failure adds .is-empty'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><figure><img src="/assets/news/deepseek-harness.webp" alt="DeepSeek Harness plugin manager in dark theme, listing six official plugins and an Add plugin button." width="2560" height="1600" decoding="async" onError={noop} /><figcaption>Image credit: <a href="#source" onClick={noop}>DeepSeek Harness<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption></figure><figure><img src="/assets/news/deepseek-harness.webp" alt="DeepSeek Harness trajectory view: a colour-coded timeline of turns and tool calls, entries below and a detail panel." width="2560" height="1600" loading="lazy" decoding="async" onError={noop} /><figcaption>The trajectory view logs every model turn and tool call in a session. Image credit: <a href="#source" onClick={noop}>DeepSeek Harness<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption></figure></StageN2>,
+  },
+  {
+    id: 'article-data-table', category: 'Divs, Cards & Paddings', name: 'Article Data Table and Caption', selector: '.prose .table-wrap / table / caption / th / td',
+    specs: ['horizontal overflow wrapper; full width collapsed borders', 'cells: 12px padding, bottom border, top aligned', 'caption uppercase 13px; header bottom border 2px; final row no border'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><div className="table-wrap"><table><caption>Harness v0.2 at a glance</caption><thead><tr><th scope="col">Specification</th><th scope="col">Detail</th></tr></thead><tbody><tr><th scope="row">Default model</th><td>DeepSeek-V4.1-Flash</td></tr><tr><th scope="row">Install options</th><td>macOS <code>.dmg</code>, Windows <code>.exe</code>, or browser UI via <code>npx @deepseek-ai/dsh web</code></td></tr><tr><th scope="row">Third-party providers</th><td><code>anthropic</code>, <code>openai</code>, <code>moonshotai</code> for Kimi, and <code>zai</code> for GLM</td></tr><tr><th scope="row">License</th><td>MIT</td></tr><tr><th scope="row">Status</th><td>Developer preview</td></tr><tr><th scope="row">Level</th><td>Intermediate</td></tr></tbody></table></div></StageN2>,
+  },
+  {
+    id: 'article-blockquote-sources', category: 'Divs, Cards & Paddings', name: 'Article Blockquote and Sources Box', selector: '.prose blockquote / .prose .sources',
+    specs: ['quote: 24px block margin, 16px/24px padding, tint background, 4px violet left border', 'quote text 20px; cite 15px muted', 'sources: margin-top 32px, surface background, dash list'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><section className="sources" aria-labelledby="article-sources"><h2 id="article-sources">Sources</h2><ul><li><a href="#source" onClick={noop}>DeepSeek Harness product page and downloads<span className="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="#releases" onClick={noop}>DeepSeek Harness GitHub releases (v0.1.7-rc.2, v0.2.0-rc.1, v0.2.0-rc.2)<span className="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="#safety" onClick={noop}>DeepSeek Harness safety notice<span className="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="#providers" onClick={noop}>DeepSeek Harness model configuration guide<span className="visually-hidden"> (opens in a new tab)</span></a></li><li><a href="#chaincatcher" onClick={noop}>ChainCatcher: DeepSeek Harness v0.2 preview version released<span className="visually-hidden"> (opens in a new tab)</span></a></li></ul></section></StageN2>,
+  },
+  {
+    id: 'article-aside-toc-keypoints', category: 'Divs, Cards & Paddings', name: 'Article Aside — Table of Contents and Key Points', selector: '.story-aside / .toc / .keypoints',
+    specs: ['aside grid gap 24px; sticky at 64em with 16px top offset', 'TOC bordered rounded box; active link violet with 2px left marker', 'keypoints surface panel, 3px top rule; circular bullets'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><aside className="story-aside" aria-label="Article tools"><nav className="toc" aria-labelledby="toc-h"><h2 className="aside-h" id="toc-h">On this page</h2><ol><li><a href="#what-shipped" onClick={noop}>What Shipped</a></li><li><a href="#still-a-developer-preview" onClick={noop}>Still a Developer Preview</a></li><li><a href="#what-this-means" onClick={noop}>What This Means</a></li></ol></nav><div className="keypoints"><h2 className="aside-h">Key points</h2><ul><li>The code is still MIT-licensed and still carries the developer-preview label, and the repository has passed 240,000 GitHub stars since it opened on August 13.</li><li>The desktop build bundles its own Node runtime.</li><li>According to DeepSeek’s product page, the default model is DeepSeek-V4.1-Flash.</li><li>OAuth sign-in providers such as Codex are not supported yet.</li><li>The agent reads and writes whatever folder it is given, so the safety notice’s advice to use a dedicated workspace applies to lab machines as much as to production servers.</li></ul></div></aside></StageN2>,
+  },
+  {
+    id: 'article-related-nav', category: 'Divs, Cards & Paddings', name: 'Related Story Cards and Previous / Next Navigation', selector: '.story-row .story-card / .story-nav',
+    specs: ['related cards: 2 columns at 48em, 4 at 64em; image 16:9', 'card kicker sentence case; title and excerpt follow story card atoms', 'prev/next: 2 columns at 40em; bordered cards with tinted hover; next aligned right'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><section aria-labelledby="related-h"><h2 className="section-title" id="related-h">Related stories</h2><div className="story-row"><article className="story-card"><a href="#related-1" tabIndex={-1} aria-hidden="true" onClick={noop}><div className="thumb"><img src="/assets/news/deepseek-harness.webp" alt="" loading="lazy" decoding="async" onError={noop} /></div></a><p className="kicker"><span className="tag">DeepSeek</span><time dateTime="2026-08-14">August 14, 2026</time></p><h3 className="story-title"><a href="#related-1" onClick={noop}>DeepSeek Open-Sources Harness, an All-Plugin Agent Runtime</a></h3><p className="excerpt">The v0.1 launch and the Cordis architecture underneath</p></article><article className="story-card"><a href="#related-2" tabIndex={-1} aria-hidden="true" onClick={noop}><div className="thumb"><img src="/assets/news/deepseek-harness.webp" alt="" loading="lazy" decoding="async" onError={noop} /></div></a><p className="kicker"><span className="tag">DeepSeek</span><time dateTime="2026-09-11">September 11, 2026</time></p><h3 className="story-title"><a href="#related-2" onClick={noop}>DeepSeek V4.1-Flash: 552B Params, 890 Bytes of KV Cache Per Token</a></h3><p className="excerpt">The default model in Harness</p></article><article className="story-card"><a href="#related-3" tabIndex={-1} aria-hidden="true" onClick={noop}><div className="thumb"><img src="/assets/news/nvidia-openshell-agent-sandbox-2.jpg" alt="" loading="lazy" decoding="async" onError={noop} /></div></a><p className="kicker"><span className="tag">NVIDIA</span><time dateTime="2026-09-29">September 29, 2026</time></p><h3 className="story-title"><a href="#related-3" onClick={noop}>NVIDIA OpenShell Puts AI Agents in Kernel-Enforced Sandboxes</a></h3><p className="excerpt">Another approach to the sandboxing problem Harness’s safety notice flags</p></article><article className="story-card"><a href="#related-4" tabIndex={-1} aria-hidden="true" onClick={noop}><div className="thumb"><img src="/assets/news/deepseek-harness.webp" alt="" loading="lazy" decoding="async" onError={noop} /></div></a><p className="kicker"><span className="tag">JetBrains</span><time dateTime="2026-08-25">August 25, 2026</time></p><h3 className="story-title"><a href="#related-4" onClick={noop}>JetBrains Ships Junie Local: A 27B Coding Agent That Runs Offline</a></h3><p className="excerpt">A desktop coding agent that runs entirely on-device</p></article></div></section><nav className="story-nav" aria-label="More stories"><a href="#previous" onClick={noop}><span className="nav-label">Previous story</span><span className="nav-title">OpenAI’s Decisions API Picks Answers Instead of Writing Them</span></a><a className="is-next" href="#next" onClick={noop}><span className="nav-label">Next story</span><span className="nav-title">OpenAI Launches Dots, Always-On Agents Powered by GPT-6 Astra</span></a></nav></StageN2>,
+  },
+  {
+    id: 'article-progress-skip',
+    category: 'Header & Footer Atoms',
+    name: 'Reading Progress and Skip Link',
+    selector: '.progress-track / .progress-bar / .skip-link',
+    specs: ['fixed top reading indicator with data-progress hook', 'skip link targets #main and moves into view on focus'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><div className="progress-track" aria-hidden="true"><div className="progress-bar" data-progress="true" /></div><a className="skip-link" href="#main">Skip to main content</a></StageN2>,
+  },
+  {
+    id: 'article-main-layout',
+    category: 'Divs, Cards & Paddings',
+    name: 'Article Main and Story Layout',
+    selector: 'main#main > .container > article.story > .story-layout',
+    specs: ['main receives keyboard focus target for skip link', 'container max-width with article body and tools aside grid', 'story layout combines .story-body.prose and .story-aside'],
+    rits_home_v3: null, rits_news_2: null,
+    rits_news_article_v2: <StageN2><main id="main" tabIndex={-1}><div className="container"><article className="story"><div className="story-layout"><div className="story-body prose"><p className="lead">Article body column</p></div><aside className="story-aside" aria-label="Article tools"><nav className="toc"><h2 className="aside-h">On this page</h2><ol><li><a href="#what-shipped" onClick={noop}>What Shipped</a></li></ol></nav></aside></div></article></div></main></StageN2>,
+  },
+  {
+    id: 'air-preview-navigation',
+    category: 'Header & Footer Atoms',
+    name: 'AI Commons Preview Navigation',
+    selector: 'nav.preview-bar',
+    specs: ['sticky preview-only navigation bar', 'mono uppercase status label and Hub, Community, Open Resources, Tools & Services links'],
+    rits_home_v3: null, rits_news_2: null, rits_news_article_v2: null,
+    ai_commons: <div className="air-commons-specimen"><nav className="preview-bar"><span>V3-PERSTARE · NYU Perstare · preview only</span><a href="#hub" onClick={noop}>Hub</a><a href="#internal" onClick={noop}>Community</a><a href="#external" onClick={noop}>Open Resources</a><a href="#tools" onClick={noop}>Tools &amp; Services</a></nav></div>,
+  },
+  {
+    id: 'air-commons-masthead',
+    category: 'Texts & Headings',
+    name: 'AI Commons Editorial Masthead',
+    selector: '.air-top / .air-eyebrow / .air-display / .air-intro',
+    specs: ['1200px max width; responsive 56–120px top spacing', 'oversized display type with violet emphasized word', 'monospace eyebrow with slash motif and muted intro'],
+    rits_home_v3: null, rits_news_2: null, rits_news_article_v2: null,
+    ai_commons: <div className="air-commons-specimen"><header className="air-top"><span className="air-eyebrow"><span className="air-slash" />NYU Shanghai</span><h1 className="air-display">AI <em>Commons</em></h1><p className="air-intro">Workshops, learning resources, policies, and tools for learning, teaching, and working with generative AI at NYU Shanghai — all in one place.</p></header></div>,
+  },
+  {
+    id: 'air-commons-resource-index',
+    category: 'Hrefs / Links',
+    name: 'AI Resource Index Links',
+    selector: 'nav.air-index > a.air-row',
+    specs: ['four numbered destinations with title, description, metadata and arrow icon', 'responsive grid rows with hairline dividers and lilac hover background', 'Community Resources, Recommended Open Resources, AI Policy & Responsibility, Tools & Services'],
+    rits_home_v3: null, rits_news_2: null, rits_news_article_v2: null,
+    ai_commons: <div className="air-commons-specimen"><nav className="air-index" aria-label="AI resources sections"><div className="air-index-label">Index — 04 sections</div><a className="air-row" href="#internal" onClick={noop}><span className="air-row-num">01</span><span className="air-row-main"><span className="air-row-title">Community Resources</span><span className="air-row-desc">Workshops, podcasts, videos, and LibGuides created by NYU Shanghai units — RITS, the Library, CTL, and more.</span></span><span className="air-row-meta">NYU Shanghai</span><span className="air-row-arrow"><svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg></span></a><a className="air-row" href="#external" onClick={noop}><span className="air-row-num">02</span><span className="air-row-main"><span className="air-row-title">Recommended Open Resources</span><span className="air-row-desc">Self-paced courses and platforms — NYU Shanghai Mini Course, LinkedIn Learning, and other vetted external material.</span></span><span className="air-row-meta">Online courses</span><span className="air-row-arrow"><svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg></span></a><a className="air-row" href="#policy" onClick={noop}><span className="air-row-num">03</span><span className="air-row-main"><span className="air-row-title">AI Policy &amp; Responsibility</span><span className="air-row-desc">NYU’s policies and guidance on responsible AI use — academic integrity, classroom rules, and data privacy.</span></span><span className="air-row-meta">RITS policy page</span><span className="air-row-arrow"><svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg></span></a><a className="air-row" href="#tools" onClick={noop}><span className="air-row-num">04</span><span className="air-row-main"><span className="air-row-title">Tools &amp; Services</span><span className="air-row-desc">AI tools and services available through NYU and RITS, plus what to know before setting up external tools on your own.</span></span><span className="air-row-meta">Directory</span><span className="air-row-arrow"><svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg></span></a></nav></div>,
+  },
   // =========================================================================
   // BADGES, MEDIA & ICONS
   // =========================================================================
@@ -1672,28 +1495,6 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'n2-media-tags',
-    category: 'Badges, Media & Icons',
-    name: 'Collection Tag Pills (`ul.tags > li.tag`)',
-    selector: 'ul.tags > li.tag',
-    specs: [
-      'ul.tags: flex-wrap · gap: 8px (--space-2)',
-      'li.tag: padding 2px 8px · 13px · weight 600',
-      'color: #3F0468 (--color-brand-strong) · bg: #F4EEF9 · radius: 4px',
-    ],
-    rits_home_v3: null,
-    rits_news_2: (
-      <StageN2>
-        <ul className="tags" aria-label="Collections">
-          <li className="tag">Agents &amp; tooling</li>
-          <li className="tag">Model releases</li>
-          <li className="tag">Open weights</li>
-          <li className="tag">Vision &amp; multimodal</li>
-        </ul>
-      </StageN2>
-    ),
-  },
-  {
     id: 'media-icons',
     category: 'Badges, Media & Icons',
     name: 'Inline Icons (Service Arrow SVG, Text Arrow, Torch, Search)',
@@ -1759,6 +1560,7 @@ export const matrixRows = [
   },
   {
     id: 'hf-footer-logo-desc',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'Footer Logo & Description (`rits_home_v3` `#220337` Footer)',
     selector: 'a.footer-logo / .footer-desc p',
@@ -1780,6 +1582,7 @@ export const matrixRows = [
   },
   {
     id: 'hf-footer-social',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'Footer Social Icon Circles (`.footer-social a` — 5 Icons)',
     selector: '.footer-social li a',
@@ -1802,6 +1605,7 @@ export const matrixRows = [
   },
   {
     id: 'hf-footer-directory',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'Footer Directory Column (`.footer-link-items ul` — `rits_home_v3`)',
     selector: '.footer-link-items li:first-child / li a',
@@ -1831,6 +1635,7 @@ export const matrixRows = [
   },
   {
     id: 'hf-footer-legal',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'Footer Legal Statement & ICP/PSB Links (`.footer-icp`)',
     selector: '.footer-legal-statement / .footer-legal-extra a',
@@ -1860,6 +1665,7 @@ export const matrixRows = [
   },
   {
     id: 'hf-footer-copyright',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'Footer Copyright Bar (`.footer-copyright`)',
     selector: '.footer-copyright / .footer-copyright a',
@@ -1879,6 +1685,7 @@ export const matrixRows = [
   },
   {
     id: 'n2-hf-footer-brand',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'News Footer Brand & Text Social Links (`.footer-brand` + `ul.social`)',
     selector: 'footer.site-footer > .footer-main > .footer-brand',
@@ -1905,9 +1712,26 @@ export const matrixRows = [
         </div>
       </StageN2>
     ),
+    mergeNewsAndArticle: true,
+    sharedNewsArticleSpecimen: (
+      <StageN2 variant="flush">
+        <div className="news-footer" style={{ padding: '1.5rem' }}>
+          <div className="footer-brand">
+            <strong>NYU Shanghai RITS</strong>
+            <p>Connect with NYU Shanghai</p>
+            <ul className="social" aria-label="NYU Shanghai on social media">
+              <li><a href="#tw" onClick={noop}>Twitter</a></li><li><a href="#fb" onClick={noop}>Facebook</a></li>
+              <li><a href="#wb" onClick={noop}>Weibo</a></li><li><a href="#yt" onClick={noop}>YouTube</a></li>
+              <li><a href="#ig" onClick={noop}>Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+      </StageN2>
+    ),
   },
   {
     id: 'n2-hf-footer-links',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'News Footer Link Columns (`.footer-links`)',
     selector: '.footer-links > nav > h2 + ul',
@@ -1941,9 +1765,22 @@ export const matrixRows = [
         </div>
       </StageN2>
     ),
+    mergeNewsAndArticle: true,
+    sharedNewsArticleSpecimen: (
+      <StageN2 variant="flush">
+        <div className="news-footer" style={{ padding: '1.5rem' }}>
+          <div className="footer-links">
+            <nav aria-label="Portal Campuses"><h2>Portal Campuses</h2><ul><li><a href="#nyu" onClick={noop}>NYU</a></li><li><a href="#shanghai" onClick={noop}>Shanghai</a></li><li><a href="#ad" onClick={noop}>Abu Dhabi</a></li></ul></nav>
+            <nav aria-label="Get in Touch"><h2>Get in Touch</h2><ul><li><a href="#contact" onClick={noop}>Contact Us</a></li><li><a href="#tour" onClick={noop}>Campus Tour</a></li><li><a href="#jobs" onClick={noop}>Jobs</a></li></ul></nav>
+            <nav aria-label="Quicklinks"><h2>Quicklinks</h2><ul><li><a href="#students" onClick={noop}>Students</a></li><li><a href="#accessibility" onClick={noop}>Accessibility</a></li><li><a href="#feedback" onClick={noop}>Website Feedback</a></li></ul></nav>
+          </div>
+        </div>
+      </StageN2>
+    ),
   },
   {
     id: 'n2-hf-footer-legal',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'News Footer Legal & Copyright Block (`.footer-legal`)',
     selector: 'div.footer-legal',
@@ -1971,6 +1808,45 @@ export const matrixRows = [
             </p>
           </div>
         </div>
+      </StageN2>
+    ),
+    mergeNewsAndArticle: true,
+    sharedNewsArticleSpecimen: (
+      <StageN2 variant="flush">
+        <div className="news-footer" style={{ paddingInline: '1.5rem' }}>
+          <div className="footer-legal">
+            <p><strong>New York University</strong> — Equal Opportunity and Non-Discrimination at NYU. See the <a href="#policy" onClick={noop}>Non-Discrimination and Anti-Harassment Policy</a>.</p>
+            <p className="legal-extra"><a href="#icp" onClick={noop}>沪ICP备15010846号-2</a><a href="#psb" onClick={noop}>沪公网安备31011502017015号</a></p>
+            <p>© 2025 All rights reserved. <a href="#rits" onClick={noop}>Powered by NYU Shanghai RITS</a></p>
+          </div>
+        </div>
+      </StageN2>
+    ),
+  },
+  {
+    id: 'site-footer',
+    category: 'Header & Footer Atoms',
+    name: 'Site Footer — Brand, Directory and Legal',
+    selector: 'footer > brand/social + directory navigation + legal/copyright',
+    specs: [
+      'One shared News + article footer specimen spans the full four-file matrix row',
+      'The home footer cell is discarded per the requested matrix grouping',
+      'Brand, social links, three directory groups, legal links and copyright',
+    ],
+    rits_home_v3: null,
+    rits_news_2: null,
+    rits_news_article_v2: null,
+    ai_commons: null,
+    mergeAllFiles: true,
+    sharedSpecimen: (
+      <StageN2 variant="flush">
+        <footer className="site-footer">
+          <div className="container footer-main">
+            <div className="footer-brand"><strong>NYU Shanghai RITS</strong><p>Connect with NYU Shanghai</p><ul className="social" aria-label="NYU Shanghai on social media"><li><a href="#twitter" onClick={noop}>Twitter</a></li><li><a href="#facebook" onClick={noop}>Facebook</a></li><li><a href="#weibo" onClick={noop}>Weibo</a></li><li><a href="#youtube" onClick={noop}>YouTube</a></li><li><a href="#instagram" onClick={noop}>Instagram</a></li></ul></div>
+            <div className="footer-links"><nav aria-label="Portal Campuses"><h2>Portal Campuses</h2><ul><li><a href="#nyu" onClick={noop}>NYU</a></li><li><a href="#shanghai" onClick={noop}>Shanghai</a></li><li><a href="#abudhabi" onClick={noop}>Abu Dhabi</a></li></ul></nav><nav aria-label="Get in Touch"><h2>Get in Touch</h2><ul><li><a href="#contact" onClick={noop}>Contact Us</a></li><li><a href="#tour" onClick={noop}>Campus Tour</a></li><li><a href="#jobs" onClick={noop}>Jobs</a></li></ul></nav><nav aria-label="Quicklinks"><h2>Quicklinks</h2><ul><li><a href="#students" onClick={noop}>Students</a></li><li><a href="#accessibility" onClick={noop}>Accessibility</a></li><li><a href="#feedback" onClick={noop}>Website Feedback</a></li></ul></nav></div>
+          </div>
+          <div className="container footer-legal"><p><strong>New York University</strong> — Equal Opportunity and Non-Discrimination at NYU. <a href="#policy" onClick={noop}>Non-Discrimination and Anti-Harassment Policy</a>.</p><p className="legal-extra"><a href="#icp" onClick={noop}>沪ICP备15010846号-2</a><a href="#psb" onClick={noop}>沪公网安备31011502017015号</a></p><p>© 2025 All rights reserved. <a href="#rits" onClick={noop}>Powered by NYU Shanghai RITS</a></p></div>
+        </footer>
       </StageN2>
     ),
   },
