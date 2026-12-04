@@ -71,9 +71,9 @@ export const layout = [
 ]
 
 export const breakpoints = [
-  { token: '40em', value: '640px', note: 'Toolbar / collections / latest' },
-  { token: '48em', value: '768px', note: 'Gutter bump, story row, CTA' },
-  { token: '56em', value: '896px', note: 'Top story, footer, news grid' },
+  { token: '40em', value: '640px', note: 'Toolbar mid, latest-item, story-nav' },
+  { token: '48em', value: '768px', note: 'Gutter bump, story row, CTA, headline' },
+  { token: '56em', value: '896px', note: 'Top story, footer-main, news grid' },
   { token: '64em', value: '1024px', note: 'Toolbar 4-col, aside, home hero' },
 ]
 

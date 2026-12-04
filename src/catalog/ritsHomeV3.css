@@ -188,6 +188,8 @@
   display: block;
   border-radius: 4px;
   padding: 0 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .v3-spec .bWqSQr input {
@@ -203,14 +205,19 @@
 
 .v3-spec .jsGBt {
   width: 36px;
-  height: 36px;
-  display: inline-flex;
+  height: 100%;
+  min-height: 36px;
+  display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  line-height: 2.4rem;
   cursor: pointer;
   color: #444444;
-  background: #fff;
+  background: transparent;
   border: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .v3-spec .jsGBt:hover {
@@ -218,7 +225,12 @@
   color: #fff;
 }
 
+.v3-spec .bWqSQr.open {
+  opacity: 1;
+}
+
 .v3-spec .kTxAEr {
+  float: none;
   background: #fff;
   height: 36px;
   display: inline-flex;
@@ -558,6 +570,15 @@
   }
 }
 
+@media (max-width: 47.99em) {
+  .v3-spec .home-hero {
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .v3-spec .home-hero-main {
+    gap: var(--space-5);
+  }
+}
+
 .v3-spec .home-hero-main {
   display: flex;
   flex-direction: column;
@@ -667,13 +688,30 @@
 
 .v3-spec .service-row {
   display: grid;
-  gap: var(--space-4);
-  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  grid-template-columns: 4rem minmax(0, 1fr);
   align-items: center;
-  padding-block: var(--space-4);
+  padding-block: var(--space-3);
   border-bottom: 1px solid var(--color-border);
   text-decoration: none;
   color: inherit;
+}
+
+.v3-spec .service-row .service-media {
+  width: 4rem;
+  max-width: 4rem;
+}
+
+@media (min-width: 48em) {
+  .v3-spec .service-row {
+    gap: var(--space-4);
+    grid-template-columns: 5rem minmax(0, 1fr);
+    padding-block: var(--space-4);
+  }
+  .v3-spec .service-row .service-media {
+    width: 5rem;
+    max-width: 5rem;
+  }
 }
 
 .v3-spec .service-row.is-first {
@@ -757,6 +795,83 @@
 .v3-spec .service-row:hover .service-link-icon,
 .v3-spec .service-row:focus-visible .service-link-icon {
   color: var(--color-brand);
+}
+
+/* ---------- Section head / home news ---------- */
+.v3-spec .section-head {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 56em) {
+  .v3-spec .section-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    align-items: end;
+    gap: var(--space-6);
+  }
+}
+
+.v3-spec .section-head .kicker { margin-bottom: var(--space-2); }
+.v3-spec .section-head h2 {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+.v3-spec .section-head .section-intro {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-muted);
+  max-width: 34rem;
+}
+
+.v3-spec .home-news {
+  margin-top: 0;
+  padding-block: var(--space-8) var(--space-7);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 47.99em) {
+  .v3-spec .home-news {
+    padding-block: var(--space-7) var(--space-6);
+  }
+}
+
+.v3-spec .news-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 56em) {
+  .v3-spec .news-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+}
+
+.v3-spec .news-item {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.v3-spec .news-item:first-child { padding-top: 0; }
+.v3-spec .news-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.v3-spec .news-item .thumb { aspect-ratio: 4 / 3; }
+.v3-spec .news-item .story-title { font-size: var(--text-md); }
+
+@media (max-width: 47.99em) {
+  .v3-spec .news-item {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .v3-spec .news-item .story-title { font-size: var(--text-base); }
 }
 
 /* ---------- CTA & Buttons ---------- */
@@ -971,6 +1086,92 @@
 }
 
 .v3-spec .footer-copyright-atom a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Forced state mirrors for Spec §04 States ---------- */
+.v3-spec a.is-hover {
+  color: var(--color-brand-strong);
+  text-decoration-thickness: 2px;
+}
+.v3-spec .gZvHVW.is-hover {
+  color: #1b1a20;
+  text-decoration: underline;
+}
+.v3-spec .jsGBt.is-hover {
+  background: #57068c;
+  color: #fff;
+}
+.v3-spec .kTxAEr.is-hover {
+  background: #57068c;
+  transition: 0.3s;
+  color: #ffffff;
+}
+.v3-spec .kTxAEr.is-hover .bHrgUf {
+  color: #ffffff;
+}
+.v3-spec .dqctpZ.is-hover {
+  color: #fff;
+  border-bottom: solid 2px #fff;
+}
+.v3-spec .iaVGHB-children-preview li.is-hover {
+  background: #57068c;
+}
+.v3-spec .iaVGHB-children-preview li.is-hover a {
+  color: #fff;
+}
+.v3-spec .jVUYoF.is-hover .Header__NavHamburgerTopBar-sc-954rq4-3,
+.v3-spec .jVUYoF.is-hover .Header__NavHamburgerBottomBar-sc-954rq4-4 {
+  background: #999;
+}
+.v3-spec .story-title a.is-hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+.v3-spec .text-link.is-hover {
+  color: var(--color-brand-strong);
+  text-decoration: underline;
+}
+.v3-spec .service-row.is-hover .service-title-text {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.v3-spec .service-row.is-hover .service-link-icon {
+  color: var(--color-brand);
+}
+.v3-spec .btn-light.is-hover {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong);
+}
+.v3-spec .btn-ghost.is-hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.v3-spec .btn-primary.is-hover {
+  background: var(--color-brand-strong);
+  color: #fff;
+  border-color: var(--color-brand-strong);
+}
+.v3-spec .btn-secondary.is-hover {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+.v3-spec .footer-col-link.is-hover {
+  text-decoration: underline;
+  color: #fff;
+}
+.v3-spec .footer-social-atom a.is-hover {
+  transform: scale(1.08);
+  color: #fff;
+}
+.v3-spec .footer-legal-extra-atom a.is-hover {
+  text-decoration: underline;
+  color: #fff;
+}
+.v3-spec .footer-copyright-atom a.is-hover {
   color: #fff;
   text-decoration: underline;
 }

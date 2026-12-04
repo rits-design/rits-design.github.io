@@ -2,8 +2,10 @@ import { useState } from 'react'
 import footerHtml from '../components/footer.html?raw'
 import './ritsHomeV3.css'
 
-const psbMatch = footerHtml.match(/src="(data:image\/png;base64,[^"]+)"/)
-const PSB_ICON_SRC = psbMatch ? psbMatch[1] : ''
+const psbMatch =
+  footerHtml.match(/src="(\/assets\/banners\/shanghai\/ghs\.png)"/) ||
+  footerHtml.match(/src="(data:image\/png;base64,[^"]+)"/)
+const PSB_ICON_SRC = psbMatch ? psbMatch[1] : '/assets/banners/shanghai/ghs.png'
 
 function Stage({ children, variant = 'light', className = '' }) {
   const variantClass = variant === 'light' ? '' : `v3-stage--${variant}`

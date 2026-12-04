@@ -676,3 +676,136 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
 }
+
+/* ---------- Article layout (from rits_news_article_v2) ---------- */
+.n2-spec .story-headline {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 48em) {
+  .n2-spec .story-headline {
+    font-size: var(--text-2xl);
+  }
+}
+
+.n2-spec .story-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 64em) {
+  .n2-spec .story-layout {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: var(--space-7);
+    align-items: start;
+    margin-top: var(--space-7);
+  }
+  .n2-spec .story-aside {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+.n2-spec .story-aside {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.n2-spec .story-related .story-row {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48em) {
+  .n2-spec .story-related .story-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64em) {
+  .n2-spec .story-related .story-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.n2-spec .story-nav {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  margin-top: var(--space-7);
+}
+
+@media (min-width: 40em) {
+  .n2-spec .story-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.n2-spec .story-nav a {
+  display: block;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  background: var(--color-bg);
+}
+
+.n2-spec .story-nav .nav-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.n2-spec .story-nav .nav-title {
+  display: block;
+  margin-top: var(--space-2);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+}
+
+.n2-spec .story-nav .is-next { text-align: right; }
+
+.n2-spec .table-wrap {
+  overflow-x: auto;
+}
+
+/* ---------- Forced state mirrors for Spec §04 States ---------- */
+.n2-spec a.is-hover {
+  color: var(--color-brand-strong);
+  text-decoration-thickness: 2px;
+}
+.n2-spec .dqctpZ.is-hover {
+  color: #fff;
+  border-bottom: solid 2px #fff;
+}
+.n2-spec .story-title a.is-hover {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+.n2-spec .custom-dropdown-menu button.is-hover {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong);
+}
+.n2-spec .pagination a.is-hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+.n2-spec .breadcrumbs a.is-hover {
+  color: var(--color-brand-strong);
+  text-decoration-thickness: 2px;
+}
+.n2-spec .btn-light.is-hover {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong);
+}
+.n2-spec .btn-ghost.is-hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}

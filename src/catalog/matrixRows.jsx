@@ -4,8 +4,10 @@ import './ritsHomeV3.css'
 import './ritsNews2.css'
 import './aiCommons.css'
 
-const psbMatch = footerHtml.match(/src="(data:image\/png;base64,[^"]+)"/)
-const PSB_ICON_SRC = psbMatch ? psbMatch[1] : ''
+const psbMatch =
+  footerHtml.match(/src="(\/assets\/banners\/shanghai\/ghs\.png)"/) ||
+  footerHtml.match(/src="(data:image\/png;base64,[^"]+)"/)
+const PSB_ICON_SRC = psbMatch ? psbMatch[1] : '/assets/banners/shanghai/ghs.png'
 
 const noop = (e) => e.preventDefault()
 
@@ -81,35 +83,59 @@ function HamburgerSpecimen() {
   )
 }
 
-function SearchTriggerSpecimen() {
-  const [open, setOpen] = useState(false)
+function TopbarClusterSpecimen() {
+  const [searchOpen, setSearchOpen] = useState(false)
   return (
     <div className="legacy-atom">
-      <div className="cFUiNM" style={{ justifyContent: 'flex-end', background: '#fff', border: '1px solid #D9D6E0' }}>
-        {open ? (
-          <form className="bWqSQr" onSubmit={noop}>
-            <input placeholder="Search" autoComplete="off" name="query" />
-          </form>
-        ) : null}
-        <button
-          type="button"
-          className="jsGBt"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle search input"
-        >
-          <svg
-            stroke="currentColor"
-            fill="currentColor"
-            strokeWidth="0"
-            viewBox="0 0 512 512"
-            height="1em"
-            width="1em"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z" />
-          </svg>
-        </button>
-      </div>
+      <nav className="bxFdKa">
+        <div className="eOJUGD">
+          <a className="gZvHVW" href="#library" onClick={noop}>
+            Go to NYU Shanghai Library website
+          </a>
+          <div>
+            <div className="cFUiNM">
+              {searchOpen ? (
+                <form className="bWqSQr open" onSubmit={noop}>
+                  <input placeholder="Search" autoComplete="off" name="query" />
+                </form>
+              ) : null}
+              <div
+                className="jsGBt"
+                role="button"
+                tabIndex={0}
+                aria-label="Toggle search input"
+                aria-expanded={searchOpen}
+                onClick={() => setSearchOpen((prev) => !prev)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setSearchOpen((prev) => !prev)
+                  }
+                }}
+              >
+                <svg
+                  stroke="currentColor"
+                  fill="currentColor"
+                  strokeWidth="0"
+                  viewBox="0 0 512 512"
+                  height="1em"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z" />
+                </svg>
+              </div>
+            </div>
+            <nav className="kTxAEr">
+              <button type="button" className="bHrgUf">
+                <i className="hXTHVZ" />
+                <span>All NYU</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </nav>
     </div>
   )
 }
@@ -189,46 +215,28 @@ export const matrixRows = [
   // BUTTONS
   // =========================================================================
   {
-    id: 'btn-light',
+    id: 'btn-light-ghost',
     specCopied: true,
     category: 'Buttons',
-    name: 'CTA Button — Light (`.btn.btn-light`)',
-    selector: 'a.btn.btn-light',
+    name: 'CTA Buttons — Light & Ghost (`.btn.btn-light` / `.btn.btn-ghost`)',
+    selector: 'a.btn.btn-light / a.btn.btn-ghost',
     specs: [
-      'min-height: 44px (--tap)',
-      'padding: 0 24px (--space-5)',
-      'border: 2px solid #fff · radius: 4px',
-      'bg: #fff · color: #57068C · weight: 700',
-      'hover: bg #F4EEF9 · color #3F0468',
+      'Shared: min-height 44px · padding 0 24px · border 2px #fff · radius 4px · weight 700',
+      'Light: bg #fff · color #57068C · hover bg #F4EEF9 / #3F0468',
+      'Ghost: bg transparent · color #fff · hover bg rgba(255,255,255,0.12)',
+      'Both shown on the same brand violet stage',
     ],
     mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="brand">
-        <a className="btn btn-light" href="#book" onClick={noop}>
-          Subscribe to RSS / Book a consultation
-        </a>
-      </StageV3>
-    ),
-  },
-  {
-    id: 'btn-ghost',
-    specCopied: true,
-    category: 'Buttons',
-    name: 'CTA Button — Ghost (`.btn.btn-ghost`)',
-    selector: 'a.btn.btn-ghost',
-    specs: [
-      'min-height: 44px (--tap)',
-      'padding: 0 24px (--space-5)',
-      'border: 2px solid #fff · radius: 4px',
-      'bg: transparent · color: #fff · weight: 700',
-      'hover: bg rgba(255,255,255,0.12)',
-    ],
-    mergeAll: true,
-    sharedSpecimen: (
-      <StageV3 variant="brand">
-        <a className="btn btn-ghost" href="#contact" onClick={noop}>
-          Contact RITS
-        </a>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <a className="btn btn-light" href="#book" onClick={noop}>
+            Subscribe to RSS / Book a consultation
+          </a>
+          <a className="btn btn-ghost" href="#contact" onClick={noop}>
+            Contact RITS
+          </a>
+        </div>
       </StageV3>
     ),
   },
@@ -259,65 +267,20 @@ export const matrixRows = [
     rits_news_2: null,
   },
   {
-    id: 'btn-all-nyu',
+    id: 'btn-topbar-cluster',
     category: 'Buttons',
-    name: 'Topbar Button — "All NYU"',
-    selector: 'nav.kTxAEr > button.bHrgUf',
+    name: 'Header Topbar Controls (Library Link · Search · All NYU)',
+    selector: 'a.gZvHVW / div.jsGBt / nav.kTxAEr > button.bHrgUf',
     specs: [
-      'outer height: 36px · padding: 0 8px · bg: #fff',
-      'button padding: 0 0.5rem',
-      'hover: bg #57068c · color #fff',
+      'bar: .bxFdKa 36px · .eOJUGD space-between · library left, controls right',
+      '.gZvHVW: Perstare 16px · #656565 · margin-left 30px',
+      '.jsGBt: 36×36 · line-height 2.4rem · hover bg #57068c / #fff',
+      '.kTxAEr > .bHrgUf: pad 0 8px / 0 0.5rem · hover bg #57068c / #fff',
     ],
     mergeAll: true,
     sharedSpecimen: (
       <StageV3 variant="topbar">
-        <div className="legacy-atom">
-          <nav className="kTxAEr" style={{ border: '1px solid #D9D6E0' }}>
-            <button type="button" className="bHrgUf"><i className="hXTHVZ" /><span>All NYU</span></button>
-          </nav>
-        </div>
-      </StageV3>
-    ),
-    rits_home_v3: (
-      <StageV3 variant="topbar">
-        <div className="legacy-atom">
-          <nav className="kTxAEr" style={{ border: '1px solid #D9D6E0' }}>
-            <button type="button" className="bHrgUf">
-              <i className="hXTHVZ" />
-              <span>All NYU</span>
-            </button>
-          </nav>
-        </div>
-      </StageV3>
-    ),
-    rits_news_2: (
-      <StageV3 variant="topbar">
-        <div className="legacy-atom">
-          <nav className="kTxAEr" style={{ border: '1px solid #D9D6E0' }}>
-            <button type="button" className="bHrgUf">
-              <i className="hXTHVZ" />
-              <span>All NYU</span>
-            </button>
-          </nav>
-        </div>
-      </StageV3>
-    ),
-    rits_news_article_v2: <StageN2 variant="topbar"><nav className="kTxAEr"><button type="button" className="bHrgUf"><i className="hXTHVZ" /><span>All NYU</span></button></nav></StageN2>,
-  },
-  {
-    id: 'btn-search-trigger',
-    category: 'Buttons',
-    name: 'Topbar Search Trigger (`.jsGBt`)',
-    selector: 'div.SearchBar__SearchButton-sc-1js0zaz-3.jsGBt',
-    specs: [
-      'width: 36px · height: 36px (100% of bar)',
-      'line-height: 2.4rem · text-align: center',
-      'hover: bg #57068c · color #fff',
-    ],
-    mergeAll: true,
-    sharedSpecimen: (
-      <StageV3 variant="topbar">
-        <SearchTriggerSpecimen />
+        <TopbarClusterSpecimen />
       </StageV3>
     ),
   },
@@ -339,40 +302,8 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'btn-overlay-close',
-    category: 'Buttons',
-    name: 'Overlay Close Buttons (`.bXDWgd` & `.cVVMxb`)',
-    selector: '.bXDWgd (All NYU) / .cVVMxb (Search <=1038px)',
-    specs: [
-      'position: absolute · top: 20px · right: 50px',
-      'font-size: 30px · line-height: 1 · color: #fff',
-      'background: none · border: 0 · SVG 1em × 1em',
-    ],
-    mergeAll: true,
-    sharedSpecimen: (
-      <StageV3 variant="header-dark">
-        <button type="button" className="overlay-close-preview" aria-label="Close overlay preview">
-          <svg
-            stroke="currentColor"
-            fill="none"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            height="1em"
-            width="1em"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <line x1="15" y1="9" x2="9" y2="15" />
-            <line x1="9" y1="9" x2="15" y2="15" />
-          </svg>
-        </button>
-      </StageV3>
-    ),
-  },
-  {
     id: 'n2-pagination-items',
+    specCopied: true,
     category: 'Buttons',
     name: 'Pagination Controls (`a`, `a[aria-current="page"]`, `span[aria-disabled]`, `span.dots`)',
     selector: '.pagination a / .pagination span.page / .pagination span.dots',
@@ -426,6 +357,7 @@ export const matrixRows = [
   },
   {
     id: 'href-base-anchor',
+    specCopied: true,
     category: 'Hrefs / Links',
     name: 'Base Anchor (`a` default rule)',
     selector: 'a (global base)',
@@ -444,27 +376,8 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'href-header-library',
-    category: 'Hrefs / Links',
-    name: 'Header Topbar Library Link (`.gZvHVW`)',
-    selector: 'a.Header__LibraryLink-sc-954rq4-12.gZvHVW',
-    specs: [
-      'font-family: Perstare · 16px · color: #656565',
-      'margin-left: 30px · target="_blank"',
-    ],
-    mergeAll: true,
-    sharedSpecimen: (
-      <StageV3 variant="topbar">
-        <div className="legacy-atom bxFdKa" style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
-          <a className="gZvHVW" href="#library" onClick={noop}>
-            Go to NYU Shanghai Library website
-          </a>
-        </div>
-      </StageV3>
-    ),
-  },
-  {
     id: 'href-header-nav-default',
+    specCopied: true,
     category: 'Hrefs / Links',
     name: 'Header Navigation Links — Default, Hover and Active',
     selector: 'a.dqctpZ (default / :hover / [aria-current="page"])',
@@ -476,7 +389,7 @@ export const matrixRows = [
     ],
     mergeAll: true,
     sharedSpecimen: (
-      <StageV3 variant="header-dark">
+      <StageV3 variant="brand">
         <div className="legacy-atom" style={{ display: 'flex', gap: '1rem' }}>
           <a className="dqctpZ" href="#home" onClick={noop}>RITS Home</a>
           <a className="dqctpZ" href="#news" onClick={noop} style={{ borderBottomColor: '#fff' }}>News (hover)</a>
@@ -487,52 +400,8 @@ export const matrixRows = [
     ),
   },
   {
-    id: 'href-overlay-campus',
-    category: 'Hrefs / Links',
-    name: 'All NYU Overlay — Campus Link (`.ivsDSa`)',
-    selector: 'a.AllNYUOverlay__NyuLinksCampus-sc-uyrfjp-18.ivsDSa',
-    specs: [
-      'font-size: 21px · weight: 300 · color: #fff',
-      'display: block · line-height: 2 (inherited from .bLozBb)',
-    ],
-    mergeAll: true,
-    sharedSpecimen: (
-      <StageV3 variant="header-dark">
-        <div className="overlay-backdrop-sample">
-          <a href="#nyu" className="overlay-campus-link" onClick={noop}>New York</a>
-          <a href="#shanghai" className="overlay-campus-link" onClick={noop}>Shanghai</a>
-          <a href="#abudhabi" className="overlay-campus-link" onClick={noop}>Abu Dhabi</a>
-        </div>
-      </StageV3>
-    ),
-  },
-  {
-    id: 'href-overlay-center-school',
-    category: 'Hrefs / Links',
-    name: 'All NYU Overlay — Center & School Links (`.cCAHzg` & `.iKYnCK`)',
-    selector: 'a.cCAHzg / a.iKYnCK',
-    specs: [
-      'font-size: 13px (<=500px .iKYnCK drops to 10px) · weight: 300 · color: #fff',
-      '12 study-away centers (.cCAHzg) + 20 schools (.iKYnCK)',
-    ],
-    mergeHomeAndNews: true,
-    sharedSpecimen: (
-      <StageV3 variant="header-dark">
-        <div className="overlay-backdrop-sample" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-          <div>
-            <a href="#accra" className="overlay-center-link" onClick={noop}>Accra (.cCAHzg)</a>
-            <a href="#berlin" className="overlay-center-link" onClick={noop}>Berlin (.cCAHzg)</a>
-          </div>
-          <div>
-            <a href="#as" className="overlay-center-link" onClick={noop}>Arts and Science (.iKYnCK)</a>
-            <a href="#tandon" className="overlay-center-link" onClick={noop}>Tandon School of Engineering (.iKYnCK)</a>
-          </div>
-        </div>
-      </StageV3>
-    ),
-  },
-  {
     id: 'n2-href-breadcrumbs',
+    specCopied: true,
     category: 'Hrefs / Links',
     name: 'Breadcrumb Trail Links (`nav.breadcrumbs a`)',
     selector: 'nav.breadcrumbs ol li a',
@@ -551,24 +420,6 @@ export const matrixRows = [
             <li><a href="#news" aria-current="page" onClick={noop}>News</a></li>
           </ol>
         </nav>
-      </StageN2>
-    ),
-  },
-  {
-    id: 'n2-href-top-story-read',
-    category: 'Hrefs / Links',
-    name: 'Top Story Plain Read Link (`article.top-story > div > a`)',
-    selector: 'article.top-story a (no .text-link, no arrow)',
-    specs: [
-      'Uses plain base <a> instead of .text-link "→" from rits_home_v3',
-      'color: #57068C · underlined · includes .visually-hidden story title',
-    ],
-    rits_home_v3: null,
-    rits_news_2: (
-      <StageN2>
-        <a href="#top-read" onClick={noop}>
-          Read the story<span className="visually-hidden">: DeepSeek Harness v0.2</span>
-        </a>
       </StageN2>
     ),
   },
@@ -604,6 +455,7 @@ export const matrixRows = [
     specs: [
       '13px · weight: 600 · uppercase · tracking: 0.06em',
       'gap: 4px 12px · includes purple .badge pill',
+      'Merged with former Standard News kicker (`.source` + `time`)',
     ],
     mergeHomeAndNews: true,
     sharedSpecimen: (
@@ -611,25 +463,6 @@ export const matrixRows = [
         <p className="kicker">
           <span className="badge">Featured</span>
           <span className="source">DeepSeek</span>
-          <time dateTime="2026-09-30">September 30, 2026</time>
-        </p>
-      </StageV3>
-    ),
-  },
-  {
-    id: 'text-kicker-standard',
-    category: 'Texts & Headings',
-    name: 'Kicker — Standard News (`.source` + `time`)',
-    selector: '.kicker',
-    specs: [
-      '13px · weight: 600 · uppercase · tracking: 0.06em',
-      '.source: #57068C · time: #55525F',
-    ],
-    mergeHomeAndNews: true,
-    sharedSpecimen: (
-      <StageV3>
-        <p className="kicker">
-          <span className="source">OpenAI</span>
           <time dateTime="2026-09-30">September 30, 2026</time>
         </p>
       </StageV3>
@@ -725,26 +558,6 @@ export const matrixRows = [
       </StageV3>
     ),
     rits_news_2: null,
-  },
-  {
-    id: 'text-overlay-dash-headings',
-    category: 'Texts & Headings',
-    name: 'Overlay Dash Headings (`.iMOvxx` & `.hmToZr` + `.jVknek`)',
-    selector: '.iMOvxx > .jVknek / .hmToZr > .jVknek',
-    specs: [
-      '.iMOvxx: 1.5em (24px) · bold · margin-block: 0.95238em',
-      '.hmToZr: 1.17em (~18.7px) · bold · margin-block: 1.221em',
-      '.jVknek: padding-left: 18px · ::before 12px × 1px white dash',
-    ],
-    mergeHomeAndNews: true,
-    sharedSpecimen: (
-      <StageV3 variant="header-dark">
-        <div className="overlay-backdrop-sample" style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-          <div className="overlay-dash-h2">NYU Around the World</div>
-          <div className="overlay-dash-h3">Schools</div>
-        </div>
-      </StageV3>
-    ),
   },
   {
     id: 'n2-text-page-head',
@@ -934,16 +747,18 @@ export const matrixRows = [
   },
   {
     id: 'n2-dropdown',
+    hideFromMatrix: true,
     specCopied: true,
     category: 'Dropdowns & Overlays',
     name: 'Custom Dropdown',
     selector: '.custom-dropdown / [aria-expanded] / .dropdown-menu',
     specs: ['custom trigger button with selected value and chevron', 'floating menu with selectable option rows and active state', 'replaces native select controls in the catalog specimen'],
     rits_home_v3: null,
-    rits_news_2: <StageN2><div className="custom-dropdown-specimen"><button type="button" aria-expanded="true" className="custom-dropdown-trigger">Category <span>AI</span><span aria-hidden="true">⌄</span></button><div className="custom-dropdown-menu" role="listbox" aria-label="Category"><button type="button" role="option" aria-selected="true">AI</button><button type="button" role="option" aria-selected="false">Emerging Technologies</button><button type="button" role="option" aria-selected="false">Workshops</button></div></div></StageN2>,
+    rits_news_2: <StageN2><div className="custom-dropdown-specimen"><button type="button" aria-expanded="true" className="custom-dropdown-trigger"><span>AI</span><svg className="spec-chevron is-open" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button><div className="custom-dropdown-menu" role="listbox" aria-label="Category"><button type="button" role="option" aria-selected="true">AI</button><button type="button" role="option" aria-selected="false">Emerging Technologies</button><button type="button" role="option" aria-selected="false">Workshops</button></div></div></StageN2>,
   },
   {
     id: 'n2-search-bar',
+    hideFromMatrix: true,
     specCopied: true,
     category: 'Dropdowns & Overlays',
     name: 'Search Bar',
@@ -1060,6 +875,7 @@ export const matrixRows = [
   },
   {
     id: 'div-services-section',
+    specCopied: true,
     category: 'Divs, Cards & Paddings',
     name: 'Services List Block (`div.services`) — All 7 Rows',
     selector: 'div.services#services > .service-list',
@@ -1102,80 +918,15 @@ export const matrixRows = [
     rits_news_2: null,
   },
   {
-    id: 'div-home-hero-section',
-    category: 'Divs, Cards & Paddings',
-    name: 'Home Hero Section (`section.home-hero` + `.home-hero-grid`)',
-    selector: 'section.home-hero > .container.home-hero-grid',
-    specs: [
-      'padding-block: 32px 48px (24px 32px <48em)',
-      'border-bottom: 1px solid #D9D6E0',
-      'grid: 1fr -> 1.55fr / 0.48fr at >=64em · gap: 32px -> 48px',
-      'home-hero-main gap: 32px (24px <48em)',
-    ],
-    rits_home_v3: (
-      <StageV3 variant="flush">
-        <section className="home-hero" style={{ paddingInline: '1.5rem' }}>
-          <div className="home-hero-grid">
-            <div className="home-hero-main">
-              <div className="home-hero-copy">
-                <p className="kicker">
-                  <span className="source">NYU Shanghai Library</span>
-                  <span>RITS</span>
-                </p>
-                <h1 className="home-hero-h1">Research and Instructional Technology Services</h1>
-                <p className="home-hero-lead">
-                  RITS supports teaching, learning, and research at NYU Shanghai with consultations, workshops, digital tools, and bookable spaces.
-                </p>
-              </div>
-              <div className="services">
-                <h2 className="services-inline-h">Services</h2>
-                <div className="service-list">
-                  <a className="service-row is-first is-last" href="#data-services" onClick={noop}>
-                    <div className="service-media">
-                      <img src="/assets/services/data-services.png" alt="" />
-                    </div>
-                    <div className="service-body">
-                      <h3>
-                        <span className="service-title-text">Data Services</span>
-                        <ServiceArrowIcon />
-                      </h3>
-                      <p>Support for research data management, analysis, and visualization.</p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <aside className="hero-feature">
-              <h2 className="hero-feature-h">Latest news</h2>
-              <div className="hero-feature-list">
-                <article className="is-first is-last">
-                  <a href="#s1" tabIndex={-1} aria-hidden="true" onClick={noop}>
-                    <div className="thumb"><img src="/assets/news/deepseek-harness.webp" alt="" /></div>
-                  </a>
-                  <p className="kicker"><span className="badge">Featured</span><span className="source">DeepSeek</span></p>
-                  <h3 className="story-title"><a href="#s1" onClick={noop}>DeepSeek Harness v0.2</a></h3>
-                  <a className="text-link" href="#s1" onClick={noop}>Read the story <span className="arrow" aria-hidden="true">→</span></a>
-                </article>
-              </div>
-              <a className="text-link hero-feature-more" href="#news" onClick={noop}>
-                All news <span className="arrow" aria-hidden="true">→</span>
-              </a>
-            </aside>
-          </div>
-        </section>
-      </StageV3>
-    ),
-    rits_news_2: null,
-  },
-  {
     id: 'div-cta-band',
+    specCopied: true,
     category: 'Divs, Cards & Paddings',
     name: 'CTA Band',
-    selector: 'section CTA treatments · Home / News / AI Commons',
+    selector: 'section.air-contact (AI Commons Help & Contact)',
     specs: [
-      'margin-top: 0 (overrides .cta 64px) · bg: #57068C',
-      'padding-block: 48px (--space-7)',
-      'grid: 1fr -> 1fr auto at >=48em · gap: 16px -> 32px',
+      'Darker violet band · padding 32×24px · grid gap 24px',
+      'Four types: CTA_desc · Header · Description · Buttons',
+      'Header margin-bottom 8px · button min-height 44px',
     ],
     rits_home_v3: null,
     rits_news_2: null,
@@ -1183,16 +934,17 @@ export const matrixRows = [
     ai_commons: null,
     mergeAllFiles: true,
     sharedSpecimen: (
-      <div className="cta-treemap">
-        <StageV3 variant="flush">
-          <section className="cta-specimen">
-            <div className="cta-specimen-grid"><div><p className="matrix-example-label">Example 1 · Home CTA</p><h2>Have a project in mind?</h2><p>RITS can help you find the right tool, space, or specialist.</p></div><div className="cta-actions"><a className="btn btn-light" href="#consult" onClick={noop}>Book a consultation</a><a className="btn btn-ghost" href="#contact" onClick={noop}>Contact RITS</a></div></div>
-          </section>
-        </StageV3>
-        <StageN2 variant="flush">
-          <section className="cta-news"><div className="cta-news-grid"><div><p className="matrix-example-label">Example 2 · News + Article CTA</p><h2>Never miss a RITS update</h2><p>Subscribe to the RSS feed for AI, emerging technology, and digital scholarship news curated for the NYU Shanghai community.</p></div><div className="cta-actions"><a className="btn btn-light" href="#rss" onClick={noop}>Subscribe to RSS</a><a className="btn btn-ghost" href="#contact" onClick={noop}>Contact RITS</a></div></div></section>
-        </StageN2>
-        <div className="air-commons-specimen"><p className="matrix-example-label">Example 3 · AI Commons Help and Contact</p><section className="air-contact"><div><span className="air-eyebrow"><span className="air-slash" />Help &amp; Contact</span><h3>Not sure where to start?</h3><p>RITS can point you to the right resource, workshop, or person. Questions about AI in a course are welcome.</p></div><div className="air-contact-buttons"><a className="air-btn air-btn-inverse" href="mailto:shanghai.genai@nyu.edu">Email shanghai.genai@nyu.edu</a></div></section></div>
+      <div className="air-commons-specimen">
+        <section className="air-contact" style={{ marginTop: 0 }}>
+          <div>
+            <span className="air-eyebrow"><span className="air-slash" />Help &amp; Contact</span>
+            <h3>Not sure where to start?</h3>
+            <p>RITS can point you to the right resource, workshop, or person. Questions about AI in a course are welcome.</p>
+          </div>
+          <div className="air-contact-buttons">
+            <a className="air-btn air-btn-inverse" href="mailto:shanghai.genai@nyu.edu">Email shanghai.genai@nyu.edu</a>
+          </div>
+        </section>
       </div>
     ),
   },
@@ -1309,7 +1061,7 @@ export const matrixRows = [
     rits_news_article_v2: <StageN2><div className="story-body prose"><h1>Heading 1</h1><p className="lead">Subheading 1</p><p>Body 1 / description 1</p><h2>Heading 2</h2><p>Body 2 / description 2</p><ul><li>List item</li></ul><code>Inline code</code></div></StageN2>,
   },
   {
-    id: 'article-figure-caption', category: 'Badges, Media & Icons', name: 'Article Figure, Image and Caption', selector: '.prose figure / figure img / figcaption',
+    id: 'article-figure-caption', specCopied: true, category: 'Badges, Media & Icons', name: 'Article Figure, Image and Caption', selector: '.prose figure / figure img / figcaption',
     specs: ['figure margin-block 24px; images full width, auto height, 4px radius', 'caption margin-top 8px, 13px muted', '.is-empty figure hidden; image failure adds .is-empty'],
     rits_home_v3: null, rits_news_2: null,
     rits_news_article_v2: <StageN2><figure><img src="/assets/news/deepseek-harness.webp" alt="DeepSeek Harness plugin manager in dark theme, listing six official plugins and an Add plugin button." width="2560" height="1600" decoding="async" onError={noop} /><figcaption>Image credit: <a href="#source" onClick={noop}>DeepSeek Harness<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption></figure><figure><img src="/assets/news/deepseek-harness.webp" alt="DeepSeek Harness trajectory view: a colour-coded timeline of turns and tool calls, entries below and a detail panel." width="2560" height="1600" loading="lazy" decoding="async" onError={noop} /><figcaption>The trajectory view logs every model turn and tool call in a session. Image credit: <a href="#source" onClick={noop}>DeepSeek Harness<span className="visually-hidden"> (opens in a new tab)</span></a></figcaption></figure></StageN2>,
@@ -1388,6 +1140,7 @@ export const matrixRows = [
   // =========================================================================
   {
     id: 'media-badge',
+    specCopied: true,
     category: 'Badges, Media & Icons',
     name: 'Featured Badge (`span.badge`)',
     selector: 'span.badge / .top-story .badge',
@@ -1407,6 +1160,7 @@ export const matrixRows = [
   },
   {
     id: 'media-service-icons',
+    hideFromMatrix: true,
     category: 'Badges, Media & Icons',
     name: 'Service Media Thumbnails (`.service-media` — Desktop 5rem vs Mobile 4rem)',
     selector: '.service-media (80px >=48em / 64px <48em)',
@@ -1496,6 +1250,7 @@ export const matrixRows = [
   },
   {
     id: 'media-icons',
+    hideFromMatrix: true,
     category: 'Badges, Media & Icons',
     name: 'Inline Icons (Service Arrow SVG, Text Arrow, Torch, Search)',
     selector: '.service-link-icon svg / span.arrow / .hXTHVZ / .jsGBt svg',
@@ -1538,6 +1293,7 @@ export const matrixRows = [
   // =========================================================================
   {
     id: 'hf-header-logo',
+    hideFromMatrix: true,
     category: 'Header & Footer Atoms',
     name: 'Header Logo Link (`.fOvZxc`)',
     selector: 'a.Header__NavLogo-sc-954rq4-14.fOvZxc',
@@ -1820,33 +1576,6 @@ export const matrixRows = [
             <p>© 2025 All rights reserved. <a href="#rits" onClick={noop}>Powered by NYU Shanghai RITS</a></p>
           </div>
         </div>
-      </StageN2>
-    ),
-  },
-  {
-    id: 'site-footer',
-    category: 'Header & Footer Atoms',
-    name: 'Site Footer — Brand, Directory and Legal',
-    selector: 'footer > brand/social + directory navigation + legal/copyright',
-    specs: [
-      'One shared News + article footer specimen spans the full four-file matrix row',
-      'The home footer cell is discarded per the requested matrix grouping',
-      'Brand, social links, three directory groups, legal links and copyright',
-    ],
-    rits_home_v3: null,
-    rits_news_2: null,
-    rits_news_article_v2: null,
-    ai_commons: null,
-    mergeAllFiles: true,
-    sharedSpecimen: (
-      <StageN2 variant="flush">
-        <footer className="site-footer">
-          <div className="container footer-main">
-            <div className="footer-brand"><strong>NYU Shanghai RITS</strong><p>Connect with NYU Shanghai</p><ul className="social" aria-label="NYU Shanghai on social media"><li><a href="#twitter" onClick={noop}>Twitter</a></li><li><a href="#facebook" onClick={noop}>Facebook</a></li><li><a href="#weibo" onClick={noop}>Weibo</a></li><li><a href="#youtube" onClick={noop}>YouTube</a></li><li><a href="#instagram" onClick={noop}>Instagram</a></li></ul></div>
-            <div className="footer-links"><nav aria-label="Portal Campuses"><h2>Portal Campuses</h2><ul><li><a href="#nyu" onClick={noop}>NYU</a></li><li><a href="#shanghai" onClick={noop}>Shanghai</a></li><li><a href="#abudhabi" onClick={noop}>Abu Dhabi</a></li></ul></nav><nav aria-label="Get in Touch"><h2>Get in Touch</h2><ul><li><a href="#contact" onClick={noop}>Contact Us</a></li><li><a href="#tour" onClick={noop}>Campus Tour</a></li><li><a href="#jobs" onClick={noop}>Jobs</a></li></ul></nav><nav aria-label="Quicklinks"><h2>Quicklinks</h2><ul><li><a href="#students" onClick={noop}>Students</a></li><li><a href="#accessibility" onClick={noop}>Accessibility</a></li><li><a href="#feedback" onClick={noop}>Website Feedback</a></li></ul></nav></div>
-          </div>
-          <div className="container footer-legal"><p><strong>New York University</strong> — Equal Opportunity and Non-Discrimination at NYU. <a href="#policy" onClick={noop}>Non-Discrimination and Anti-Harassment Policy</a>.</p><p className="legal-extra"><a href="#icp" onClick={noop}>沪ICP备15010846号-2</a><a href="#psb" onClick={noop}>沪公网安备31011502017015号</a></p><p>© 2025 All rights reserved. <a href="#rits" onClick={noop}>Powered by NYU Shanghai RITS</a></p></div>
-        </footer>
       </StageN2>
     ),
   },
