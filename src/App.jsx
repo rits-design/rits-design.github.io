@@ -512,12 +512,19 @@ const designPageVersions = {
     v1: '/mock_index.html',
     v2: '/local/rits_landing.html',
   },
+  digitalLearning: {
+    v1: '/digital-learning-design.html',
+  },
 }
 
 const designPages = [
   {
     id: 'home',
     title: 'Home page',
+  },
+  {
+    id: 'digitalLearning',
+    title: 'Digital Learning',
   },
 ]
 
