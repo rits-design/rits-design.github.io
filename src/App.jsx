@@ -512,8 +512,17 @@ const designPageVersions = {
     v1: '/mock_index.html',
     v2: '/local/rits_landing.html',
   },
+  digitalStudio: {
+    v1: '/digital-studio.html',
+  },
   digitalLearning: {
     v1: '/digital-learning-design.html',
+    v2: '/digital-learning-v2.html',
+  },
+  digitalScholarship: {
+    v1: '/local/digital_scholarship.html',
+    v2: '/local/digital_scholarship_v2.html',
+    v3: '/local/digital_scholarship_v3.html',
   },
 }
 
@@ -525,6 +534,14 @@ const designPages = [
   {
     id: 'digitalLearning',
     title: 'Digital Learning',
+  },
+  {
+    id: 'digitalStudio',
+    title: 'Digital Studio',
+  },
+  {
+    id: 'digitalScholarship',
+    title: 'Digital Scholarship',
   },
 ]
 

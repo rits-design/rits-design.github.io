@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#57068C" />
+  <title>Digital Scholarship — NYU Shanghai RITS (Redesign Mock)</title>
+  <meta name="description" content="Advanced digital research tools and methodologies that transform how scholars approach data, discovery, and academic publishing in the digital age." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* =====================================================================
+       RITS Design Language — Foundation Tokens (from src/tokens.css)
+       ===================================================================== */
+    @font-face {
+      font-family: "Perstare";
+      src: url("/fonts/NYUPerstare/VariableFonts/NYUPerstare-VF.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Perstare";
+      src: url("/fonts/NYUPerstare/VariableFonts/NYUPerstare-Italic-VF.ttf") format("truetype");
+      font-style: italic;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root {
+      --color-brand: #57068C;
+      --color-brand-strong: #3F0468;
+      --color-brand-tint: #F4EEF9;
+      --color-on-brand: #FFFFFF;
+      --color-on-brand-muted: #E6D9F2;
+      --color-bg: #FFFFFF;
+      --color-surface: #F6F5F8;
+      --color-border: #D9D6E0;
+      --color-border-strong: #8A8596;
+      --color-text: #1B1A20;
+      --color-text-muted: #55525F;
+      --color-focus: var(--color-brand-strong);
+      --color-placeholder: #2A1A3B;
+
+      --font-sans: "Perstare", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-serif: "Perstare", Georgia, "Times New Roman", "Songti SC", serif;
+
+      --text-xs: 0.8125rem;   /* 13px */
+      --text-sm: 0.9375rem;   /* 15px */
+      --text-base: 1.0625rem; /* 17px */
+      --text-md: 1.25rem;     /* 20px */
+      --text-lg: 1.5625rem;   /* 25px */
+      --text-xl: 1.9375rem;   /* 31px */
+      --text-2xl: 2.4375rem;  /* 39px */
+      --leading-tight: 1.2;
+      --leading-snug: 1.35;
+      --leading-body: 1.6;
+      --weight-regular: 400;
+      --weight-medium: 600;
+      --weight-bold: 700;
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --space-7: 3rem;
+      --space-8: 4rem;
+      --space-9: 6rem;
+
+      --container: 70rem;
+      --gutter: var(--space-4);
+      --header-h: 3.5rem;
+      --radius: 4px;
+      --tap: 2.75rem;
+    }
+
+    @media (min-width: 48em) {
+      :root {
+        --gutter: var(--space-5);
+      }
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--space-6);
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+    h1, h2, h3, h4, h5, p, ul, ol, figure { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    img { display: block; max-width: 100%; }
+    a {
+      color: var(--color-brand);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+    a:hover {
+      color: var(--color-brand-strong);
+      text-decoration-thickness: 2px;
+    }
+    button, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-3);
+      top: -4rem;
+      z-index: 1000000;
+      background: var(--color-text);
+      color: #fff;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius);
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+    }
+    .skip-link:focus { top: var(--space-3); color: #fff; }
+
+    /* ---------- Preview Notice Strip ---------- */
+    .preview-strip {
+      background: var(--color-brand-tint);
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+    .preview-strip .container {
+      min-height: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-4);
+      padding-block: var(--space-1);
+    }
+    .preview-strip strong {
+      color: var(--color-brand-strong);
+      font-weight: var(--weight-medium);
+    }
+    .preview-strip a {
+      font-weight: var(--weight-medium);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .preview-strip a:hover { text-decoration: underline; }
+
+    /* =====================================================================
+       Shared Header (RITS legacy-header from src/components/banner.html)
+       ===================================================================== */
+    .legacy-header {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.15;
+    }
+    .legacy-header ul { padding: 0; margin: 0; }
+    .legacy-header a, .legacy-header a:hover { text-decoration: none; }
+    .legacy-header .Header__NavMenuItemLink[aria-current="page"] { border-bottom-color: #fff; }
+    @font-face {
+      font-family: "Icomoon";
+      src: url(data:font/ttf;base64,AAEAAAALAIAAAwAwT1MvMg8SBHIAAAC8AAAAYGNtYXAXVNKLAAABHAAAAFRnYXNwAAAAEAAAAXAAAAAIZ2x5ZoqJM9EAAAF4AAABNGhlYWQNVENUAAACrAAAADZoaGVhBk0DxgAAAuQAAAAkaG10eAiMACwAAAMIAAAAFGxvY2EAKACuAAADHAAAAAxtYXhwAAwAVAAAAygAAAAgbmFtZZlKCfsAAANIAAABhnBvc3QAAwAAAAAE0AAAACAAAwJGAZAABQAAApkCzAAAAI8CmQLMAAAB6wAzAQkAAAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAAAAAAAABAAADpAgPA/8AAQAPAAEAAAAABAAAAAAAAAAAAAAAgAAAAAAADAAAAAwAAABwAAQADAAAAHAADAAEAAAAcAAQAOAAAAAoACAACAAIAAQAg6QL//f//AAAAAAAg6QL//f//AAH/4xcCAAMAAQAAAAAAAAAAAAAAAQAB//8ADwABAAAAAAAAAAAAAgAANzkBAAAAAAEAAAAAAAAAAAACAAA3OQEAAAAAAQAAAAAAAAAAAAIAADc5AQAAAAAGACz/ygKLA78ABQAJABgAKgA9AFEAAAUDMwMGJgM1MxUnNT4DNz4BNzAOAicHJy4BPgE3MDY3NhYHDgMHIzkBLgI2Nz4BNzYWFRQOAhcDDgEeATsBLgI2NzYmBw4BBzkBARoxizkEG2LpXQ9IUUkQAzIPBDqGgRACFwkhT0EwDwM1FQZJVEgGPUJOEi88DWMNAzJGRBwrzRgbHGRoCEE9Cx0ZBjEBBDIINgGZ/mcMBAGlWVlaBUhSLxwTAyMibX5jCQEFLFFPTys0IweDLw4bMlVHGUhZaTsNaCwMiDEIN1d1RwEpGGNjSyFRU1EjCWsMIkkNAAAAAAEAAAAAAABw+V+FXw889QALBAAAAAAA1dV/ZwAAAADV1X9nAAD/ygKLA78AAAAIAAIAAAAAAAAAAQAAA8D/wAAABAAAAAAAAosAAQAAAAAAAAAAAAAAAAAAAAUEAAAAAAAAAAAAAAACAAAAAowALAAAAAAACgAUAB4AmgABAAAABQBSAAYAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAADgCuAAEAAAAAAAEABwAAAAEAAAAAAAIABwBgAAEAAAAAAAMABwA2AAEAAAAAAAQABwB1AAEAAAAAAAUACwAVAAEAAAAAAAYABwBLAAEAAAAAAAoAGgCKAAMAAQQJAAEADgAHAAMAAQQJAAIADgBnAAMAAQQJAAMADgA9AAMAAQQJAAQADgB8AAMAAQQJAAUAFgAgAAMAAQQJAAYADgBSAAMAAQQJAAoANACkaWNvbW9vbgBpAGMAbwBtAG8AbwBuVmVyc2lvbiAxLjAAVgBlAHIAcwBpAG8AbgAgADEALgAwaWNvbW9vbgBpAGMAbwBtAG8AbwBuaWNvbW9vbgBpAGMAbwBtAG8AbwBuUmVndWxhcgBSAGUAZwB1AGwAYQByaWNvbW9vbgBpAGMAbwBtAG8AbwBuRm9udCBnZW5lcmF0ZWQgYnkgSWNvTW9vbi4ARgBvAG4AdAAgAGcAZQBuAGUAcgBhAHQAZQBkACAAYgB5ACAASQBjAG8ATQBvAG8AbgAuAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==) format("truetype");
+      font-display: block;
+    }
+    .nyu-torch {
+      font-family: "Icomoon" !important;
+      font-style: normal;
+      font-weight: 400;
+      margin-right: 0.3125rem;
+      display: inline-block;
+      vertical-align: middle;
+      color: inherit;
+    }
+    .nyu-torch::before { content: "\e902"; }
+    .header-bg {
+      background-image: url("/assets/banners/hero_banner.png");
+      background-size: cover;
+      background-position: center center;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: 36px;
+      background: #fff;
+      color: #656565;
+      display: flex;
+      align-items: center;
+      font-size: 0.8125rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .topbar-inner {
+      max-width: var(--container);
+      width: 100%;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .topbar-link { color: #55525F; }
+    .topbar-link:hover { color: var(--color-brand); }
+    .topbar-right { display: flex; align-items: center; height: 36px; }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      height: 36px;
+    }
+    .search-input {
+      width: 0;
+      opacity: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      font-size: 0.8125rem;
+      height: 26px;
+      transition: width 0.2s ease, opacity 0.2s ease, padding 0.2s ease;
+    }
+    .search-wrap.is-open .search-input {
+      width: 180px;
+      opacity: 1;
+      padding: 0 8px;
+      border: 1px solid var(--color-border-strong);
+      margin-right: 4px;
+    }
+    .search-btn {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      background: transparent;
+      color: #444;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .search-btn:hover { background: var(--color-brand); color: #fff; }
+    .all-nyu-link {
+      height: 36px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      color: #444;
+      font-size: 0.8125rem;
+      background: #fff;
+    }
+    .all-nyu-link:hover { background: var(--color-brand); color: #fff; }
+    .header-main {
+      flex: 1;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.25));
+      display: flex;
+      align-items: center;
+    }
+    .header-nav {
+      max-width: var(--container);
+      width: 100%;
+      margin-inline: auto;
+      padding: var(--space-5) var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      max-width: 260px;
+    }
+    .header-logo img {
+      width: 100%;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+    .nav-toggle {
+      display: none;
+      width: var(--tap);
+      height: var(--tap);
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 1.125rem;
+      cursor: pointer;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      font-weight: var(--weight-medium);
+      font-size: var(--text-sm);
+    }
+    .nav-menu a {
+      color: #fff;
+      padding-block: 0.375rem;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-menu a:hover,
+    .nav-menu a[aria-current="page"] {
+      border-bottom-color: #fff;
+      color: #fff;
+    }
+    @media (max-width: 48em) {
+      .topbar-link {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .all-nyu-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .header-bg { min-height: 120px; }
+      .header-logo { max-width: 190px; }
+      .nav-toggle { display: grid; place-items: center; }
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+        width: 100%;
+        padding: var(--space-3) var(--space-4);
+        margin-top: var(--space-2);
+        border-radius: var(--radius);
+        background: rgba(20, 10, 32, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .nav-menu.is-open { display: flex; }
+      .search-wrap.is-open .search-input { width: 130px; }
+    }
+
+    /* =====================================================================
+       Shared Buttons & Typography Atoms
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--tap);
+      padding: 0 var(--space-5);
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-bold);
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .btn-primary {
+      background: var(--color-brand);
+      color: var(--color-on-brand);
+      border-color: var(--color-brand);
+    }
+    .btn-primary:hover {
+      background: var(--color-brand-strong);
+      border-color: var(--color-brand-strong);
+      color: var(--color-on-brand);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-brand);
+      border-color: var(--color-brand);
+    }
+    .btn-secondary:hover {
+      background: var(--color-brand-tint);
+      color: var(--color-brand-strong);
+      border-color: var(--color-brand-strong);
+    }
+    .btn-light {
+      background: #fff;
+      color: var(--color-brand);
+      border-color: #fff;
+    }
+    .btn-light:hover {
+      background: var(--color-brand-tint);
+      border-color: var(--color-brand-tint);
+      color: var(--color-brand-strong);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-brand);
+    }
+    .kicker--muted { color: var(--color-text-muted); }
+    .kicker--on-brand { color: var(--color-on-brand-muted); }
+
+    /* Shared Section Header (matches rits_home_v3 .section-head) */
+    .section-head {
+      display: grid;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-4);
+      border-bottom: 2px solid var(--color-text);
+    }
+    @media (min-width: 56em) {
+      .section-head {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: end;
+        gap: var(--space-6);
+      }
+    }
+    .section-head .kicker { margin-bottom: var(--space-2); }
+    .section-head h2 {
+      font-size: var(--text-xl);
+      line-height: var(--leading-tight);
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .section-intro {
+      font-size: var(--text-sm);
+      line-height: var(--leading-body);
+      color: var(--color-text-muted);
+      max-width: 36rem;
+    }
+
+    /* =====================================================================
+       Breadcrumbs
+       ===================================================================== */
+    .breadcrumbs {
+      padding-top: var(--space-4);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .breadcrumbs ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-2);
+    }
+    .breadcrumbs li + li::before {
+      content: "/";
+      margin-right: var(--space-2);
+      color: var(--color-border-strong);
+    }
+    .breadcrumbs a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+    .breadcrumbs a:hover {
+      color: var(--color-brand);
+      text-decoration: underline;
+    }
+    .breadcrumbs [aria-current="page"] {
+      color: var(--color-text);
+      font-weight: var(--weight-medium);
+    }
+
+    /* =====================================================================
+       1. Asymmetric Editorial Hero
+       ===================================================================== */
+    .ds-hero {
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--space-7);
+    }
+    .ds-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+      margin-top: var(--space-5);
+    }
+    @media (min-width: 56em) {
+      .ds-hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+        gap: var(--space-7);
+      }
+    }
+    .ds-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      background: var(--color-brand-tint);
+      color: var(--color-brand-strong);
+      border: 1px solid rgba(87, 6, 140, 0.16);
+      border-radius: var(--radius);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-4);
+    }
+    .ds-hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: var(--weight-bold);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+      max-width: 18ch;
+      text-wrap: balance;
+    }
+    .ds-hero-lead {
+      margin-top: var(--space-4);
+      font-size: var(--text-md);
+      line-height: 1.5;
+      color: var(--color-text-muted);
+      max-width: 44ch;
+    }
+    .ds-hero-actions {
+      margin-top: var(--space-5);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .ds-jump-bar {
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      font-size: var(--text-xs);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .ds-jump-bar a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-weight: var(--weight-medium);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .ds-jump-bar a:hover { color: var(--color-brand); }
+    .ds-jump-num { color: var(--color-brand); font-weight: var(--weight-bold); }
+
+    .ds-hero-visual {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-top: 4px solid var(--color-brand);
+      border-radius: var(--radius);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .ds-hero-art {
+      display: grid;
+      place-items: center;
+      padding: var(--space-3);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      aspect-ratio: 4 / 3;
+    }
+    .ds-hero-art img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+    }
+    .ds-hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+    }
+    .ds-fact-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+      margin-bottom: 2px;
+    }
+    .ds-fact-value {
+      font-weight: var(--weight-medium);
+      color: var(--color-text);
+    }
+
+    /* =====================================================================
+       2. Services Matrix (#services) — Hairline Architectural Grid
+       ===================================================================== */
+    .ds-services {
+      padding-block: var(--space-8);
+      background: var(--color-bg);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--color-border);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    @media (min-width: 40em) {
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 64em) {
+      .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .service-cell {
+      background: var(--color-bg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      position: relative;
+      transition: background-color 140ms ease;
+    }
+    .service-cell::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--color-brand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+    .service-cell:hover {
+      background: #FCFAFE;
+    }
+    .service-cell:hover::before {
+      transform: scaleX(1);
+    }
+    .service-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-1);
+    }
+    .service-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: var(--radius);
+      background: var(--color-brand-tint);
+      color: var(--color-brand);
+      display: grid;
+      place-items: center;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .service-num {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-muted);
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+    }
+    .service-cell h3 {
+      font-size: var(--text-md);
+      line-height: var(--leading-snug);
+      font-weight: var(--weight-bold);
+      color: var(--color-text);
+    }
+    .service-cell > p {
+      font-size: var(--text-sm);
+      line-height: var(--leading-body);
+      color: var(--color-text-muted);
+    }
+    .service-features {
+      margin-top: auto;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+    .service-features li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+    .service-features i {
+      color: var(--color-brand);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       3. Featured Approach (#approach) — Surface Split Band
+       ===================================================================== */
+    .ds-featured {
+      padding-block: var(--space-8);
+      background: var(--color-surface);
+      border-block: 1px solid var(--color-border);
+    }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+    }
+    @media (min-width: 56em) {
+      .featured-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--space-7);
+      }
+    }
+    .featured-copy .kicker { margin-bottom: var(--space-2); }
+    .featured-copy h2 {
+      font-size: var(--text-xl);
+      line-height: var(--leading-tight);
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      margin-bottom: var(--space-4);
+    }
+    .featured-copy p {
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
+      color: var(--color-text-muted);
+      max-width: 52ch;
+    }
+    .featured-copy p + p { margin-top: var(--space-4); }
+
+    .featured-figure {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+    }
+    .featured-figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      background: var(--color-bg);
+    }
+    .featured-figure figcaption {
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    /* =====================================================================
+       4. Interdisciplinary Digital Research Lab (#idrl)
+       ===================================================================== */
+    .ds-idrl {
+      padding-block: var(--space-8);
+      background: var(--color-bg);
+    }
+    .idrl-shell {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .idrl-banner {
+      background: var(--color-brand-strong);
+      color: var(--color-on-brand);
+      padding: var(--space-6) var(--space-5);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      align-items: end;
+    }
+    @media (min-width: 56em) {
+      .idrl-banner {
+        padding: var(--space-7) var(--space-6);
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-6);
+      }
+    }
+    .idrl-banner .kicker { margin-bottom: var(--space-2); }
+    .idrl-banner h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      line-height: var(--leading-tight);
+      letter-spacing: -0.015em;
+      color: #fff;
+      text-wrap: balance;
+    }
+    .idrl-banner p {
+      margin-top: var(--space-3);
+      max-width: 44rem;
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
+      color: var(--color-on-brand-muted);
+    }
+    .idrl-banner :focus-visible { outline-color: #fff; }
+    .idrl-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--color-border);
+    }
+    @media (min-width: 40em) {
+      .idrl-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 64em) {
+      .idrl-features { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .idrl-feature {
+      background: var(--color-surface);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .idrl-feature-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      color: var(--color-brand);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .idrl-feature h3 {
+      font-size: var(--text-md);
+      line-height: var(--leading-snug);
+      font-weight: var(--weight-bold);
+      color: var(--color-text);
+    }
+    .idrl-feature p {
+      font-size: var(--text-sm);
+      line-height: var(--leading-body);
+      color: var(--color-text-muted);
+    }
+
+    /* =====================================================================
+       5. Shared CTA Banner (from src/components.css)
+       ===================================================================== */
+    .cta {
+      background: var(--color-brand);
+      color: var(--color-on-brand);
+    }
+    .cta .container {
+      display: grid;
+      gap: var(--space-5);
+      grid-template-columns: 1fr;
+      padding-block: var(--space-7);
+    }
+    @media (min-width: 56em) {
+      .cta .container {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: var(--space-6);
+      }
+    }
+    .cta h2 {
+      font-size: var(--text-xl);
+      line-height: var(--leading-tight);
+      color: #fff;
+    }
+    .cta p {
+      margin-top: var(--space-2);
+      color: var(--color-on-brand-muted);
+      max-width: 42rem;
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+    .cta :focus-visible { outline-color: #fff; }
+
+    /* =====================================================================
+       6. Shared Footer (shanghai.nyu.edu — from src/components.css)
+       ===================================================================== */
+    .site-footer {
+      width: 100%;
+      background: #000;
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      color: #fff;
+    }
+    .site-footer .global-footer {
+      padding: 50px 0 30px;
+      background: #220337 url("/assets/banners/shanghai/footer_mapv2.png") center center no-repeat;
+      background-size: auto;
+      font-size: 14px;
+      color: #fff;
+    }
+    .site-footer .global-footer .inner,
+    .site-footer .bottom_link .inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: var(--gutter);
+      box-sizing: border-box;
+    }
+    .site-footer .global-footer .inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+    @media (min-width: 56em) {
+      .site-footer .global-footer .inner {
+        grid-template-columns: 1fr 1.25fr;
+        align-items: start;
+      }
+    }
+    .site-footer .footer-logo { margin-bottom: 20px; }
+    .site-footer .footer-logo img { display: block; width: 240px; height: auto; max-width: 100%; }
+    .site-footer .footer-socialbox-title {
+      color: #fff;
+      font-size: 14px;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+    .site-footer .footer-social {
+      max-width: 240px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .site-footer .footer-social a {
+      border: 1px solid #fff;
+      border-radius: 100%;
+      color: #fff;
+      font-size: 15px;
+      height: 32px;
+      width: 32px;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: transform 0.25s, color 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .site-footer .footer-social a .fa-red {
+      background: url("/assets/banners/shanghai/red.png") center center / 72% no-repeat;
+      filter: brightness(0) invert(1);
+      height: 18px;
+      width: 18px;
+      display: inline-block;
+    }
+    .site-footer .footer-social a:hover,
+    .site-footer .footer-social a:focus-visible {
+      color: #75068c;
+      border-color: #75068c;
+      background: #fff;
+      transform: scale(1.1);
+    }
+    .site-footer .footer-social a:hover .fa-red,
+    .site-footer .footer-social a:focus-visible .fa-red { filter: none; }
+    .site-footer .footer-menu-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+    @media (max-width: 40em) {
+      .site-footer .footer-menu-wrap { grid-template-columns: 1fr 1fr; }
+    }
+    .site-footer .footer-menu h5 {
+      margin: 0 0 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .site-footer .footer-menu ul li { margin-bottom: 6px; }
+    .site-footer .footer-menu ul li a,
+    .site-footer .footer-menu ul li span {
+      color: #fff;
+      font-weight: 400;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .site-footer .footer-menu ul li a:hover { border-bottom-color: #fff; }
+    .site-footer .bottom_link {
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 28px 0;
+      color: #fff;
+      font-size: 13px;
+    }
+    .site-footer .bottom_link a { color: #fff; text-decoration: none; }
+    .site-footer .bottom_link .inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 48em) {
+      .site-footer .bottom_link .inner { grid-template-columns: 2fr 1fr; align-items: end; }
+    }
+    .site-footer .footer-statement-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #fff;
+    }
+    .site-footer .footer-statement p {
+      color: #e6e2ec;
+      line-height: 1.7;
+    }
+    .site-footer .footer-statement p a {
+      border-bottom: 1px solid #b8b8b8;
+      color: #fff;
+    }
+    .site-footer .footer-statement p a:hover { border-bottom-color: #fff; }
+    .site-footer .copyright-block { text-align: left; }
+    @media (min-width: 48em) {
+      .site-footer .copyright-block { text-align: right; }
+    }
+    .site-footer .footer-resister {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 48em) {
+      .site-footer .footer-resister { justify-content: flex-end; }
+    }
+    .site-footer .footer-resister a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+    }
+    .site-footer .footer-resister img { width: 16px; height: 16px; }
+    .site-footer .footer-copyright { color: #d5d0de; }
+
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: 40;
+      width: var(--tap);
+      height: var(--tap);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius);
+      background: var(--color-bg);
+      color: var(--color-brand);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, background-color 140ms ease, color 140ms ease;
+    }
+    .back-to-top.is-visible { opacity: 1; pointer-events: auto; }
+    .back-to-top:hover { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Preview strip for mock review -->
+  <div class="preview-strip">
+    <div class="container">
+      <span><strong>Redesign Mock:</strong> Digital Scholarship — built with RITS Design Language tokens &amp; Font Awesome 6.7.1</span>
+      <a href="/?view=designs"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Designs</a>
+    </div>
+  </div>
+
+  <!-- Shared RITS Header -->
+  <header class="legacy-header">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <a href="https://library.shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer" class="topbar-link">Go to NYU Shanghai Library website</a>
+        <div class="topbar-right">
+          <form class="search-wrap" id="searchForm" action="/" method="get" role="search">
+            <input class="search-input" id="searchInput" type="search" name="query" placeholder="Search" autocomplete="off" aria-label="Search RITS" />
+            <button class="search-btn" id="searchToggle" type="button" aria-label="Toggle search" aria-expanded="false">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+          </form>
+          <a href="https://allnyu.nyu.edu/" target="_blank" rel="noopener noreferrer" class="all-nyu-link">
+            <i class="nyu-torch" aria-hidden="true"></i><span>All NYU</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-bg">
+      <div class="header-main">
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="header-logo" href="/">
+            <img src="/assets/banners/purple_library.webp" alt="NYUSH Library Logo" width="2497" height="460" />
+          </a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <ul class="nav-menu" id="primaryNav">
+            <li><a href="/ai/">AI Commons</a></li>
+            <li><a href="/news/">News</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/about-rits/">About RITS</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Breadcrumbs + Asymmetric Split Hero -->
+    <section class="ds-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="https://library.shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Shanghai Library</a></li>
+            <li><a href="/">RITS Home</a></li>
+            <li><span aria-current="page">Digital Scholarship</span></li>
+          </ol>
+        </nav>
+
+        <div class="ds-hero-grid">
+          <div class="ds-hero-copy">
+            <span class="ds-hero-eyebrow">
+              <i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>
+              Research &amp; Innovation
+            </span>
+            <h1 id="page-title">Digital Scholarship at RITS</h1>
+            <p class="ds-hero-lead">
+              Advanced digital research tools and methodologies that transform how scholars approach data, discovery, and academic publishing in the digital age.
+            </p>
+            <div class="ds-hero-actions">
+              <a class="btn btn-primary" href="#services">
+                Explore Services
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a class="btn btn-secondary" href="#idrl">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                Visit IDRL
+              </a>
+            </div>
+            <nav class="ds-jump-bar" aria-label="On this page">
+              <a href="#services"><span class="ds-jump-num">01</span> Services</a>
+              <a href="#approach"><span class="ds-jump-num">02</span> Approach</a>
+              <a href="#idrl"><span class="ds-jump-num">03</span> IDRL Lab</a>
+              <a href="#consult"><span class="ds-jump-num">04</span> Consultations</a>
+            </nav>
+          </div>
+
+          <aside class="ds-hero-visual" aria-label="Digital Scholarship overview">
+            <div class="ds-hero-art">
+              <img src="/assets/services/digital-scholarship.png" alt="Digital Scholarship illustration showing an open book with binary data" width="512" height="512" />
+            </div>
+            <div class="ds-hero-facts">
+              <div>
+                <span class="ds-fact-label">Space</span>
+                <span class="ds-fact-value">IDRL · Library 5th Floor</span>
+              </div>
+              <div>
+                <span class="ds-fact-label">Reservations</span>
+                <span class="ds-fact-value">3 days in advance</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Services Matrix (#services) -->
+    <section class="ds-services" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <span class="kicker">01 / Our Expertise</span>
+            <h2 id="services-heading">Comprehensive Digital Solutions</h2>
+          </div>
+          <p class="section-intro">
+            From data visualization to digital publishing, we provide the tools and expertise to elevate your research and teaching in the digital realm.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <!-- 01 -->
+          <article class="service-cell">
+            <div class="service-cell-top">
+              <div class="service-icon" aria-hidden="true">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <span class="service-num">01</span>
+            </div>
+            <h3>Digital Mapping &amp; GIS</h3>
+            <p>Create interactive maps and perform spatial analysis with advanced Geographic Information Systems.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Interactive map creation</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Spatial data analysis</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Geographic visualization</span></li>
+            </ul>
+          </article>
+
+          <!-- 02 -->
+          <article class="service-cell">
+            <div class="service-cell-top">
+              <div class="service-icon" aria-hidden="true">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <span class="service-num">02</span>
+            </div>
+            <h3>Data Management &amp; Archiving</h3>
+            <p>Organize, preserve, and share your research data with robust management and archiving solutions.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Data organization systems</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Long-term preservation</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Metadata standards</span></li>
+            </ul>
+          </article>
+
+          <!-- 03 -->
+          <article class="service-cell">
+            <div class="service-cell-top">
+              <div class="service-icon" aria-hidden="true">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Digital Publishing</h3>
+            <p>Transform traditional publishing with interactive digital formats and multimedia integration.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Interactive publications</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Multimedia integration</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Open access platforms</span></li>
+            </ul>
+          </article>
+
+          <!-- 04 -->
+          <article class="service-cell">
+            <div class="service-cell-top">
+              <div class="service-icon" aria-hidden="true">
+                <i class="fa-solid fa-laptop-code"></i>
+              </div>
+              <span class="service-num">04</span>
+            </div>
+            <h3>LMS &amp; CMS Platforms</h3>
+            <p>Integrate advanced technologies into classroom instruction with specialized platform solutions.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Learning management systems</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Content management</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Educational technology</span></li>
+            </ul>
+          </article>
+
+          <!-- 05 -->
+          <article class="service-cell">
+            <div class="service-cell-top">
+              <div class="service-icon" aria-hidden="true">
+                <i class="fa-solid fa-clapperboard"></i>
+              </div>
+              <span class="service-num">05</span>
+            </div>
+            <h3>Digital Storytelling</h3>
+            <p>Craft compelling narratives using multimedia elements and interactive digital formats.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Narrative design</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Multimedia storytelling</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Interactive presentations</span></li>
+            </ul>
+          </article>
+
+          <!-- 06 -->
+          <article class="service-cell">
+            <div class="service-cell-top">
+              <div class="service-icon" aria-hidden="true">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+              <span class="service-num">06</span>
+            </div>
+            <h3>Workshops &amp; Consultations</h3>
+            <p>Expert guidance and training to help you leverage digital scholarship tools effectively.</p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>One-on-one consultations</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Group workshops</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Tool evaluations</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Approach (#approach) -->
+    <section class="ds-featured" id="approach" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="featured-grid">
+          <div class="featured-copy">
+            <span class="kicker">02 / Approach</span>
+            <h2 id="featured-heading">Transforming Research Through Technology</h2>
+            <p>
+              Our digital scholarship services bridge the gap between traditional academic research and cutting-edge technology. We support a broad array of digital projects and outreach initiatives aimed at enhancing teaching and learning.
+            </p>
+            <p>
+              Through close collaboration with faculty and university-wide initiatives, we help leverage specialized research tools that unlock new possibilities for discovery and knowledge creation.
+            </p>
+          </div>
+
+          <figure class="featured-figure">
+            <img
+              src="https://wordpress.ritsdev.top/wp-content/uploads/2025/09/DataScholarship.png"
+              onerror="this.onerror=null;this.src='http://localhost:8000/_gatsby/image/e503008226207b7a4c74ad59a411a963/03acc6b9af515e212183c4bf5bc6c118/DataScholarship.png?u=https%3A%2F%2Fwordpress.ritsdev.top%2Fwp-content%2Fuploads%2F2025%2F09%2FDataScholarship.png&a=w%3D1024%26h%3D530%26fm%3Dpng%26q%3D90&cd=2025-09-10T05%3A16%3A17';"
+              alt="Digital Scholarship Tools and Data Visualization"
+              width="1024"
+              height="530"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Digital Scholarship Tools and Data Visualization</span>
+              <span>GIS · Data Management · Visualization</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interdisciplinary Digital Research Lab (#idrl) -->
+    <section class="ds-idrl" id="idrl" aria-labelledby="idrl-heading">
+      <div class="container">
+        <div class="idrl-shell">
+          <div class="idrl-banner">
+            <div>
+              <span class="kicker kicker--on-brand">03 / Dedicated Space · Library 5th Floor</span>
+              <h2 id="idrl-heading">Interdisciplinary Digital Research Lab</h2>
+              <p>
+                Located on the 5th floor of the library, the IDRL provides a dedicated space with access to advanced digital scholarship tools, data resources, and methodologies, along with expert guidance from our team.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-light" href="https://space.shanghai.nyu.edu" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                Reserve IDRL
+              </a>
+            </div>
+          </div>
+
+          <div class="idrl-features">
+            <article class="idrl-feature">
+              <div class="idrl-feature-icon" aria-hidden="true">
+                <i class="fa-solid fa-microscope"></i>
+              </div>
+              <h3>Research Tools</h3>
+              <p>Access to specialized software and digital research methodologies</p>
+            </article>
+
+            <article class="idrl-feature">
+              <div class="idrl-feature-icon" aria-hidden="true">
+                <i class="fa-solid fa-hard-drive"></i>
+              </div>
+              <h3>Data Resources</h3>
+              <p>Comprehensive datasets and digital archives for scholarly research</p>
+            </article>
+
+            <article class="idrl-feature">
+              <div class="idrl-feature-icon" aria-hidden="true">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <h3>Expert Guidance</h3>
+              <p>Dedicated support from digital scholarship specialists</p>
+            </article>
+
+            <article class="idrl-feature">
+              <div class="idrl-feature-icon" aria-hidden="true">
+                <i class="fa-solid fa-display"></i>
+              </div>
+              <h3>Digital Showcase</h3>
+              <p>Multi-screen display for high-impact visualization, digital exhibitions, and immersive project demos</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Shared CTA Banner (#consult) -->
+    <section class="cta" id="consult" aria-labelledby="cta-heading">
+      <div class="container">
+        <div>
+          <span class="kicker kicker--on-brand" style="margin-bottom: var(--space-2);">04 / Get Started</span>
+          <h2 id="cta-heading">Ready to Advance Your Research?</h2>
+          <p>
+            Book a consultation with our digital scholarship team or reserve the IDRL for your next research project. Reservations required at least three days in advance.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="https://nyu-shanghai.libcal.com/appointments/DS_Mapping" target="_blank" rel="noopener noreferrer">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+            Book Consultation
+          </a>
+          <a class="btn btn-ghost" href="https://space.shanghai.nyu.edu" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+            Reserve IDRL
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared NYU Shanghai Footer -->
+  <footer class="site-footer" aria-label="NYU Shanghai footer">
+    <div class="global-footer">
+      <div class="inner">
+        <div class="footer-side">
+          <div class="footer-logo">
+            <a href="https://shanghai.nyu.edu/" title="NYU Shanghai">
+              <img src="/assets/banners/shanghai/logo_white.png" alt="NYU Shanghai" width="1056" height="250" />
+            </a>
+          </div>
+          <div class="footer-socialbox-title">Connect with NYU Shanghai</div>
+          <ul class="footer-social" aria-label="Social media">
+            <li><a href="https://twitter.com/nyushanghai/" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/NYUShanghai/" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/channel/UC8ytAYhNDxyp0EX1MjaRdHQ/featured" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/nyushanghai/" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://e.weibo.com/nyushanghai/" title="Weibo" aria-label="Weibo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-weibo" aria-hidden="true"></i></a></li>
+            <li><a href="https://cdn.shanghai.nyu.edu/sites/default/files/contact_card-01.jpg" title="WeChat contact card" aria-label="WeChat contact card" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-weixin" aria-hidden="true"></i></a></li>
+            <li><a href="https://space.bilibili.com/455691074?spm_id_from=333.337.0.0" title="Bilibili" aria-label="Bilibili" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-bilibili" aria-hidden="true"></i></a></li>
+            <li><a href="https://v.douyin.com/kyGn5A6/" title="Douyin" aria-label="Douyin" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/school/nyushanghai/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/64bf3c5100000000140384d1" title="Xiaohongshu" aria-label="Xiaohongshu" target="_blank" rel="noopener noreferrer"><i class="fa fa-red" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+
+        <nav class="footer-menu-wrap" aria-label="Footer navigation">
+          <div class="footer-menu">
+            <h5>Portal Campuses</h5>
+            <ul>
+              <li><a href="https://nyu.edu/" target="_blank" rel="noopener noreferrer">New York</a></li>
+              <li><a href="https://shanghai.nyu.edu/">Shanghai</a></li>
+              <li><a href="https://nyuad.nyu.edu/" target="_blank" rel="noopener noreferrer">Abu Dhabi</a></li>
+            </ul>
+          </div>
+          <div class="footer-menu">
+            <h5>Get in Touch</h5>
+            <ul>
+              <li><a href="https://shanghai.nyu.edu/about/contact-us">Contact Us</a></li>
+              <li><a href="https://shanghai.nyu.edu/page/visit-our-campus">Campus Tour</a></li>
+              <li><a href="https://shanghai.nyu.edu/page/work-here">Jobs</a></li>
+            </ul>
+          </div>
+          <div class="footer-menu">
+            <h5>Quicklinks</h5>
+            <ul>
+              <li><a href="https://shanghai.nyu.edu/students">Students</a></li>
+              <li><a href="https://nyu.edu/footer/accessibility.html" target="_blank" rel="noopener noreferrer">Accessibility</a></li>
+              <li><span>Website Feedback</span></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div class="bottom_link">
+      <div class="inner">
+        <div class="footer-statement">
+          <div class="footer-statement-title">New York University</div>
+          <p>
+            Equal Opportunity and Non-Discrimination at NYU - New York University is committed to maintaining an environment that encourages and fosters respect for individual values and appropriate conduct among all persons. In all University spaces—physical and digital—programming, activities, and events are carried out in accordance with applicable law as well as University policy, which includes but is not limited to its <a href="https://www.nyu.edu/about/policies-guidelines-compliance/equal-opportunity/harassment-and-discrimination.html" target="_blank" rel="noopener noreferrer">Non-Discrimination and <span style="white-space: nowrap;">Anti-Harassment Policy</span></a>.
+          </p>
+        </div>
+        <div class="copyright-block">
+          <div class="footer-resister">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备15010846号-2</a>
+            <a href="https://beian.gov.cn/portal/registerSystemInfo?recordcode=31011502017015" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/banners/shanghai/ghs.png" alt="" width="16" height="16" />沪公网安备31011502017015号
+            </a>
+          </div>
+          <div class="footer-copyright">© 2026 All rights reserved New York University Shanghai</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var primaryNav = document.getElementById('primaryNav');
+      if (navToggle && primaryNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      var searchForm = document.getElementById('searchForm');
+      var searchToggle = document.getElementById('searchToggle');
+      var searchInput = document.getElementById('searchInput');
+      if (searchForm && searchToggle && searchInput) {
+        searchToggle.addEventListener('click', function () {
+          var isOpen = searchForm.classList.toggle('is-open');
+          searchToggle.setAttribute('aria-expanded', String(isOpen));
+          if (isOpen) searchInput.focus();
+        });
+      }
+
+      var backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        window.addEventListener('scroll', function () {
+          backToTop.classList.toggle('is-visible', window.scrollY > 360);
+        }, { passive: true });
+        backToTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+  <script src="/designs-nav.js" defer></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /**
  * Floating control for standalone mock pages:
  * - Back to Designs catalog
- * - Version switcher (v1 / v2) for the current page
+ * - Version switcher for the current page
  * Click back to leave. Hold ~220ms then drag to reposition.
  * Skipped when embedded in an iframe.
  */
@@ -15,13 +15,20 @@
 
   // Page → version → standalone mock path
   const PAGES = {
+    digitalLearning: {
+      v1: '/digital-learning-design.html',
+      v2: '/digital-learning-v2.html',
+    },
+    digitalScholarship: {
+      v1: '/local/digital_scholarship.html',
+      v2: '/local/digital_scholarship_v2.html',
+      v3: '/local/digital_scholarship_v3.html',
+    },
     home: {
       v1: '/mock_index.html',
       v2: '/local/rits_landing.html',
     },
   }
-
-  const VERSIONS = ['v1', 'v2']
 
   function normalizePath(pathname) {
     const p = pathname.replace(/\/+$/, '') || '/'
@@ -161,9 +168,7 @@
     versions.setAttribute('role', 'tablist')
     versions.setAttribute('aria-label', 'Design version')
 
-    VERSIONS.forEach((ver) => {
-      const href = current.versions[ver]
-      if (!href) return
+    Object.entries(current.versions).forEach(([ver, href]) => {
       const btn = document.createElement('button')
       btn.type = 'button'
       btn.className = 'designs-nav__ver' + (ver === current.ver ? ' is-active' : '')
