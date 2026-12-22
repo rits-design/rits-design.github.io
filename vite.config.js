@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'local/digital_scholarship.html', 'local/digital_scholarship_v2.html', 'local/digital_scholarship_v3.html'],
+      input: ['index.html'],
     },
   },
   base: '/',

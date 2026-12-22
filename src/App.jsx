@@ -13,6 +13,7 @@ import {
   ComponentMatrix,
   Footer,
 } from './components/index.js'
+import DesignsView from './catalog/DesignsView.jsx'
 import StatesSections from './catalog/StatesSections.jsx'
 import ResponsiveSections from './catalog/ResponsiveSections.jsx'
 
@@ -504,78 +505,6 @@ const serviceMediaFiles = [
   'ai-guidance.png',
   'interactive-spaces.png',
 ]
-
-const DESIGN_VER_KEY = 'rits-designs-ver'
-
-const designPageVersions = {
-  home: {
-    v1: '/mock_index.html',
-    v2: '/local/rits_landing.html',
-  },
-  digitalStudio: {
-    v1: '/digital-studio.html',
-  },
-  digitalLearning: {
-    v1: '/digital-learning-design.html',
-    v2: '/digital-learning-v2.html',
-  },
-  digitalScholarship: {
-    v1: '/local/digital_scholarship.html',
-    v2: '/local/digital_scholarship_v2.html',
-    v3: '/local/digital_scholarship_v3.html',
-  },
-}
-
-const designPages = [
-  {
-    id: 'home',
-    title: 'Home page',
-  },
-  {
-    id: 'digitalLearning',
-    title: 'Digital Learning',
-  },
-  {
-    id: 'digitalStudio',
-    title: 'Digital Studio',
-  },
-  {
-    id: 'digitalScholarship',
-    title: 'Digital Scholarship',
-  },
-]
-
-function resolveDesignHref(pageId) {
-  const versions = designPageVersions[pageId]
-  if (!versions) return '#'
-  try {
-    const saved = sessionStorage.getItem(DESIGN_VER_KEY)
-    if (saved && versions[saved]) return versions[saved]
-  } catch (_) {}
-  return versions.v2 || versions.v1 || '#'
-}
-
-function DesignsView() {
-  return (
-    <main className="page page--designs">
-      <header className="component-block-head designs-gallery-head">
-        <h2>Page designs</h2>
-        <p className="section-note">
-          Open a page to explore the standalone mock. Switch versions from the floating control inside the mock.
-        </p>
-      </header>
-      <ul className="designs-grid">
-        {designPages.map((page) => (
-          <li key={page.id} className="designs-grid-item">
-            <a className="design-card" href={resolveDesignHref(page.id)}>
-              <span className="design-card-title">{page.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </main>
-  )
-}
 
 function MediaView() {
   return (

@@ -1,0 +1,103 @@
+body .designs-nav { font-family: var(--font-sans); }
+main.container { max-width: 78rem; padding-bottom: clamp(5rem, 9vw, 9rem); }
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding-top: 1.5rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.breadcrumbs li + li::before { content: "/"; margin-right: .45rem; color: var(--color-border-strong); }
+.breadcrumbs a { color: inherit; text-decoration: none; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.intro, .room-heading, .controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.intro { margin-block: clamp(2rem, 4vw, 4rem) clamp(2rem, 3.5vw, 3.5rem); }
+h1 { font-size: clamp(2.45rem, 5.6vw, 4.75rem); font-weight: 610; letter-spacing: -.05em; line-height: 1.04; }
+main button { border: none; padding: 0; background: transparent; cursor: pointer; }
+#browse {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: var(--tap);
+  padding-inline: 1rem;
+  border: 1px solid var(--color-brand);
+  border-radius: var(--radius);
+  color: var(--color-brand);
+  font-size: var(--text-sm);
+  font-weight: 520;
+}
+#browse:hover { background: var(--color-brand-tint); }
+
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
+}
+.rooms article { display: flex; flex-direction: column; align-items: flex-start; }
+.photo, .coming {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.photo { cursor: zoom-in; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.photo i, dialog button {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  background: rgb(20 16 27 / 72%);
+  color: white;
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.photo i, .close { position: absolute; right: 1rem; bottom: 1rem; }
+.photo:is(:hover, :focus-visible) i, dialog button:hover { color: var(--color-brand); background: white; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo:hover img { transform: scale(1.025); }
+}
+.room-heading { align-items: baseline; margin: 1.4rem 0 .7rem; width: 100%; }
+.room-heading h2 { font-size: clamp(1.45rem, 2.35vw, 2rem); line-height: 1.13; font-weight: 570; letter-spacing: -.03em; text-wrap: balance; }
+.location { flex-shrink: 0; color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.rooms p { font-size: 1rem; color: var(--color-text-muted); max-width: 60ch; margin-bottom: 1rem; text-wrap: pretty; }
+.booking { margin-top: auto; display: inline-flex; align-items: center; min-height: var(--tap); gap: .6rem; font-weight: 540; text-decoration: none; }
+.booking:hover { text-decoration: underline; }
+.coming { display: grid; place-items: center; color: white; background: var(--color-brand-strong); }
+.coming svg { position: absolute; inset: 0; width: 100%; opacity: .33; }
+.coming span { font-size: clamp(.8rem, 1.5vw, 1.2rem); }
+
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: min(94vw, 120vh, 90rem);
+  max-height: 98dvh;
+  color: white;
+}
+dialog::backdrop { background: rgb(14 12 18 / 96%); }
+dialog img { width: 100%; height: min(62.67vw, 80dvh, 60rem); object-fit: contain; }
+.close { top: .8rem; bottom: auto; font-size: 2rem; line-height: 1; }
+.controls { padding: 1rem .4rem; gap: .7rem; }
+.controls div { margin-right: auto; }
+.controls strong { font-weight: 520; line-height: 1.2; display: block; }
+.counter { font-size: .9rem; color: #d9d6e0; }
+.controls button { font-size: 1.5rem; flex-shrink: 0; border: 1px solid #aaa; }
+dialog button:focus-visible { outline-color: white; }
+@media (max-width: 46em) {
+  .rooms { grid-template-columns: 1fr; }
+  .intro { flex-direction: column; align-items: flex-start; margin-bottom: 1rem; gap: .5rem; }
+  #browse { padding: 0; border: none; }
+  .breadcrumbs ol { font-size: .75rem; }
+  .room-heading { margin-top: 1rem; }
+  .photo i { bottom: .6rem; right: .6rem; }
+  .coming span { font-size: 3.1vw; }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#57068C" />
+  <title>Emerging Technologies — NYU Shanghai RITS (Redesign Mock)</title>
+  <meta name="description" content="Try extended reality at NYU Shanghai. Find the XR Space, borrow equipment or plan a project with RITS." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/designs/rits-shell.css" />
+  <link rel="stylesheet" href="/designs/emerging-technologies/emerging.css" />
+  <script src="/emerging.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared RITS Header -->
+  <header class="legacy-header">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <a href="https://library.shanghai.nyu.edu/" target="_blank" rel="noopener noreferrer" class="topbar-link">Go to NYU Shanghai Library website</a>
+        <div class="topbar-right">
+          <form class="search-wrap" id="searchForm" action="http://localhost:8000/" method="get" role="search">
+            <input class="search-input" id="searchInput" type="search" name="query" placeholder="Search" autocomplete="off" aria-label="Search RITS" />
+            <button class="search-btn" id="searchToggle" type="button" aria-label="Toggle search" aria-expanded="false">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+          </form>
+          <a href="https://allnyu.nyu.edu/" target="_blank" rel="noopener noreferrer" class="all-nyu-link">
+            <i class="nyu-torch" aria-hidden="true"></i><span>All NYU</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-bg">
+      <div class="header-main">
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="header-logo" href="http://localhost:8000/">
+            <img src="/assets/banners/purple_library.webp" alt="NYUSH Library Logo" width="2497" height="460" />
+          </a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <ul class="nav-menu" id="primaryNav">
+            <li><a href="http://localhost:8000/ai/">AI Commons</a></li>
+            <li><a href="http://localhost:8000/news/">News</a></li>
+            <li><a href="http://localhost:8000/contact/">Contact</a></li>
+            <li><a href="http://localhost:8000/about-rits/">About RITS</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="container">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href="https://library.shanghai.nyu.edu/">NYU Shanghai Library</a>
+          <a href="http://localhost:8000/">RITS Home</a>
+          <span aria-current="page">Emerging Technologies</span>
+        </nav>
+        <div class="hero-layout">
+          <div class="intro">
+            <h1 id="title">Emerging<br>Technologies</h1>
+            <p>Try a headset in the XR Space, borrow a 360° camera or bring a research idea to the RITS team.</p>
+            <div class="actions">
+              <a class="primary" href="#explore">Explore XR <span aria-hidden="true">↓</span></a>
+              <a href="http://localhost:8000/emerging-technologies/booking/">Book the XR Space <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="sculpture">
+            <canvas tabindex="0" aria-label="Interactive 3D point cloud" aria-describedby="rotate"></canvas>
+            <figcaption>
+              <span id="rotate"><span class="hover">Hover</span><span class="drag">Drag</span> or use arrow keys to rotate</span>
+              <div role="group" aria-label="Point cloud shape">
+                <button aria-pressed="true">VR headset</button>
+                <button aria-pressed="false">Wave</button>
+                <button aria-pressed="false">Globe</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="container block" id="explore" aria-labelledby="xr">
+      <div class="section-title">
+        <h2 id="xr">Extended reality</h2>
+        <a href="#forms-section">Equipment checkout ↓</a>
+      </div>
+      <div class="resources">
+        <a href="http://localhost:8000/emerging-technologies/xr-space/">
+          <div class="photo"><img src="/assets/emerging/NYU00031.webp" alt="The XR Space with suspended acoustic panels and low seating" loading="lazy"></div>
+          <h3>The XR Space <span aria-hidden="true">↗</span></h3>
+          <p>Try a headset or test motion tracking in room W519.</p>
+        </a>
+        <a href="http://localhost:8000/emerging-technologies/device/">
+          <div class="photo"><img src="/assets/emerging/et-hack-2025-vr-test.webp" alt="A student using a headset and controllers at a workstation" loading="lazy"></div>
+          <h3>Devices &amp; equipment <span aria-hidden="true">↗</span></h3>
+          <p>Compare headsets, motion controllers and 360° cameras.</p>
+        </a>
+        <a href="http://localhost:8000/emerging-technologies/xr-space/xr-space-titles/">
+          <div class="photo"><img src="/assets/emerging/et-hack-2026-headset-night.webp" alt="A participant wearing a headset in front of a projection" loading="lazy"></div>
+          <h3>XR titles <span aria-hidden="true">↗</span></h3>
+          <p>Browse VR games, educational apps and 360° videos.</p>
+        </a>
+        <a href="http://localhost:8000/emerging-technologies/use_case/">
+          <div class="photo"><img src="/assets/emerging/et-hack-2026-headset-coding.webp" alt="Students testing a headset together at a laptop" loading="lazy"></div>
+          <h3>XR projects <span aria-hidden="true">↗</span></h3>
+          <p>See how students and faculty use XR in their work.</p>
+        </a>
+      </div>
+      <dl class="stats">
+        <div><dt>XR devices</dt><dd>50+</dd></div>
+        <div><dt>VR experiences</dt><dd>200+</dd></div>
+        <div><dt>Users validated</dt><dd>300+</dd></div>
+        <div><dt>Workshops per year</dt><dd>30+</dd></div>
+      </dl>
+    </section>
+
+    <section class="support" aria-labelledby="support-title">
+      <div class="container block split">
+        <div>
+          <h2 id="support-title">Project support</h2>
+          <img src="/assets/emerging/Weixin-Image_20251110144450_41_147-scaled.webp" alt="An instructor presenting virtual and augmented reality concepts" loading="lazy">
+        </div>
+        <div class="links">
+          <a href="https://www.nyu.edu/life/information-technology/artificial-intelligence-at-nyu/generative-ai-services.html">
+            <h3>AI services <span aria-hidden="true">↗</span></h3>
+            <p>Find NYU-managed tools for creating content, research assistance and development.</p>
+          </a>
+          <a href="http://localhost:8000/emerging-technologies/workshops/">
+            <h3>Workshops &amp; training <span aria-hidden="true">↗</span></h3>
+            <p>Learn VR development or try AI tools in a hands-on session.</p>
+          </a>
+          <a href="http://localhost:8000/emerging-technologies/consultation/">
+            <h3>Consultations <span aria-hidden="true">↗</span></h3>
+            <p>Talk through a course or research project with a specialist.</p>
+          </a>
+          <a href="http://localhost:8000/emerging-technologies/et-partnership/">
+            <h3>Partner with RITS <span aria-hidden="true">↗</span></h3>
+            <p>Help fund equipment and technical expertise for teaching and learning.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container block split" id="forms-section" aria-labelledby="forms">
+      <div>
+        <h2 id="forms">Equipment checkout<br> &amp; requests</h2>
+        <p class="questions">Questions? <a href="mailto:Shanghai.RITS@nyu.edu">Shanghai.RITS@nyu.edu</a></p>
+      </div>
+      <div class="links">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdas4AEvy-yAYH7I0aoCY5JYm3SBQ5DLXnSwsyoSUntbUtflg/viewform?usp=header" target="_blank" rel="noopener noreferrer">
+            <h3>Student checkout <span aria-hidden="true">↗</span></h3>
+            <p>Request a headset, camera or other equipment.</p>
+          </a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScnWrPSE_U27oNOs2Z8xhhQCkAtlJ6dTT6ZlRemg3wSbSu3Tw/viewform?usp=header" target="_blank" rel="noopener noreferrer">
+            <h3>Faculty &amp; staff checkout <span aria-hidden="true">↗</span></h3>
+            <p>Reserve equipment for a class, research or a project.</p>
+          </a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8CrYbwcs1NFlJaxPKJurZQT86OLEYgiWGs30dGejP42Jpcw/viewform?usp=header" target="_blank" rel="noopener noreferrer">
+            <h3>Suggest a purchase <span aria-hidden="true">↗</span></h3>
+            <p>Recommend a device, software or XR title for the collection.</p>
+          </a>
+          <a href="https://forms.gle/kKBXVrUuojSrQeuX6" target="_blank" rel="noopener noreferrer">
+            <h3>Share feedback <span aria-hidden="true">↗</span></h3>
+            <p>Tell the team about your experience or flag a problem.</p>
+          </a>
+      </div>
+    </section>
+
+    <section class="cta" id="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <h2 id="booking-title">Visit the XR Space</h2>
+        <div class="actions">
+          <a class="primary" href="http://localhost:8000/emerging-technologies/booking/">Book the XR Space <span aria-hidden="true">↗</span></a>
+          <a href="http://localhost:8000/emerging-technologies/consultation/">Schedule a consultation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared NYU Shanghai Footer -->
+  <footer class="site-footer" aria-label="NYU Shanghai footer">
+    <div class="global-footer">
+      <div class="inner">
+        <div class="footer-side">
+          <div class="footer-logo">
+            <a href="https://shanghai.nyu.edu/" title="NYU Shanghai">
+              <img src="/assets/banners/shanghai/logo_white.png" alt="NYU Shanghai" width="1056" height="250" />
+            </a>
+          </div>
+          <div class="footer-socialbox-title">Connect with NYU Shanghai</div>
+          <ul class="footer-social" aria-label="Social media">
+            <li><a href="https://twitter.com/nyushanghai/" title="X" aria-label="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/NYUShanghai/" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/channel/UC8ytAYhNDxyp0EX1MjaRdHQ/featured" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/nyushanghai/" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://e.weibo.com/nyushanghai/" title="Weibo" aria-label="Weibo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-weibo" aria-hidden="true"></i></a></li>
+            <li><a href="https://cdn.shanghai.nyu.edu/sites/default/files/contact_card-01.jpg" title="WeChat contact card" aria-label="WeChat contact card" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-weixin" aria-hidden="true"></i></a></li>
+            <li><a href="https://space.bilibili.com/455691074?spm_id_from=333.337.0.0" title="Bilibili" aria-label="Bilibili" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-bilibili" aria-hidden="true"></i></a></li>
+            <li><a href="https://v.douyin.com/kyGn5A6/" title="Douyin" aria-label="Douyin" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/school/nyushanghai/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.xiaohongshu.com/user/profile/64bf3c5100000000140384d1" title="Xiaohongshu" aria-label="Xiaohongshu" target="_blank" rel="noopener noreferrer"><i class="fa fa-red" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+
+        <nav class="footer-menu-wrap" aria-label="Footer navigation">
+          <div class="footer-menu">
+            <h5>Portal Campuses</h5>
+            <ul>
+              <li><a href="https://nyu.edu/" target="_blank" rel="noopener noreferrer">New York</a></li>
+              <li><a href="https://shanghai.nyu.edu/">Shanghai</a></li>
+              <li><a href="https://nyuad.nyu.edu/" target="_blank" rel="noopener noreferrer">Abu Dhabi</a></li>
+            </ul>
+          </div>
+          <div class="footer-menu">
+            <h5>Get in Touch</h5>
+            <ul>
+              <li><a href="https://shanghai.nyu.edu/about/contact-us">Contact Us</a></li>
+              <li><a href="https://shanghai.nyu.edu/page/visit-our-campus">Campus Tour</a></li>
+              <li><a href="https://shanghai.nyu.edu/page/work-here">Jobs</a></li>
+            </ul>
+          </div>
+          <div class="footer-menu">
+            <h5>Quicklinks</h5>
+            <ul>
+              <li><a href="https://shanghai.nyu.edu/students">Students</a></li>
+              <li><a href="https://nyu.edu/footer/accessibility.html" target="_blank" rel="noopener noreferrer">Accessibility</a></li>
+              <li><span>Website Feedback</span></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div class="bottom_link">
+      <div class="inner">
+        <div class="footer-statement">
+          <div class="footer-statement-title">New York University</div>
+          <p>
+            Equal Opportunity and Non-Discrimination at NYU - New York University is committed to maintaining an environment that encourages and fosters respect for individual values and appropriate conduct among all persons. In all University spaces—physical and digital—programming, activities, and events are carried out in accordance with applicable law as well as University policy, which includes but is not limited to its <a href="https://www.nyu.edu/about/policies-guidelines-compliance/equal-opportunity/harassment-and-discrimination.html" target="_blank" rel="noopener noreferrer">Non-Discrimination and <span style="white-space: nowrap;">Anti-Harassment Policy</span></a>.
+          </p>
+        </div>
+        <div class="copyright-block">
+          <div class="footer-resister">
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备15010846号-2</a>
+            <a href="https://beian.gov.cn/portal/registerSystemInfo?recordcode=31011502017015" target="_blank" rel="noopener noreferrer">
+              <img src="/assets/banners/shanghai/ghs.png" alt="" width="16" height="16" />沪公网安备31011502017015号
+            </a>
+          </div>
+          <div class="footer-copyright">© 2026 All rights reserved New York University Shanghai</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var primaryNav = document.getElementById('primaryNav');
+      if (navToggle && primaryNav) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+
+      var searchForm = document.getElementById('searchForm');
+      var searchToggle = document.getElementById('searchToggle');
+      var searchInput = document.getElementById('searchInput');
+      if (searchForm && searchToggle && searchInput) {
+        searchToggle.addEventListener('click', function () {
+          var isOpen = searchForm.classList.toggle('is-open');
+          searchToggle.setAttribute('aria-expanded', String(isOpen));
+          if (isOpen) searchInput.focus();
+        });
+      }
+
+      var backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        window.addEventListener('scroll', function () {
+          backToTop.classList.toggle('is-visible', window.scrollY > 360);
+        }, { passive: true });
+        backToTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+  <script src="/designs-nav.js" defer></script>
+</body>
+</html>

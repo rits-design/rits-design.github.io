@@ -15,18 +15,22 @@
 
   // Page → version → standalone mock path
   const PAGES = {
+    article: {
+      v1: '/designs/news/rits_news_article(3).html',
+      v2: '/designs/news/rits_news_article_v2.html',
+    },
     digitalLearning: {
-      v1: '/digital-learning-design.html',
-      v2: '/digital-learning-v2.html',
+      v1: '/designs/digital-learning/digital-learning-design.html',
+      v2: '/designs/digital-learning/digital-learning-v2.html',
     },
     digitalScholarship: {
-      v1: '/local/digital_scholarship.html',
-      v2: '/local/digital_scholarship_v2.html',
-      v3: '/local/digital_scholarship_v3.html',
+      v1: '/designs/digital-scholarship/digital_scholarship.html',
+      v2: '/designs/digital-scholarship/digital_scholarship_v2.html',
+      v3: '/designs/digital-scholarship/digital_scholarship_v3.html',
     },
     home: {
-      v1: '/mock_index.html',
-      v2: '/local/rits_landing.html',
+      v1: '/designs/home/mock_index.html',
+      v2: '/designs/home/rits_landing.html',
     },
   }
 
@@ -50,7 +54,7 @@
   const current = resolveCurrent()
   if (current) {
     try {
-      sessionStorage.setItem(VER_KEY, current.ver)
+      sessionStorage.setItem(VER_KEY + ':' + current.pageId, current.ver)
     } catch (_) {}
   }
 
@@ -180,9 +184,6 @@
         e.preventDefault()
         e.stopPropagation()
         if (ver === current.ver || didDrag) return
-        try {
-          sessionStorage.setItem(VER_KEY, ver)
-        } catch (_) {}
         window.location.href = href
       })
       versions.appendChild(btn)
