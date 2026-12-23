@@ -399,9 +399,9 @@
     .kicker--on-brand { color: var(--color-on-brand-muted); }
 
     /* Intro and illustration */
-    .ds-hero { background: linear-gradient(105deg, #fff 24%, #f6f2fa); }
+    .ds-hero { background: var(--color-surface); }
     .breadcrumbs { padding-top: 1.5rem; font-size: var(--text-xs); color: var(--color-text-muted); }
-    .breadcrumbs ol, .ds-hero-actions, .ds-jump-bar, .ds-hero-facts {
+    .breadcrumbs ol, .ds-hero-facts {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -415,16 +415,57 @@
       display: grid;
       align-items: center;
       gap: 2rem;
-      padding-block: clamp(3rem, 5.5vw, 6rem) var(--section-space);
+      padding-block: clamp(2rem, 4vw, 4rem) 0;
     }
     .ds-hero-eyebrow { display: flex; align-items: center; gap: .85rem; }
     .ds-hero-eyebrow::before { content: ""; width: 2.25rem; height: 1px; background: var(--color-brand); }
-    .ds-hero h1 { font-size: clamp(2.1rem, 10.4vw, 4.125rem); font-weight: 610; line-height: 1.04; letter-spacing: -.045em; }
+    .ds-hero h1 { font-size: clamp(2.1rem, 10.4vw, 4.125rem); font-weight: 520; line-height: 1.04; letter-spacing: -.045em; }
     .ds-hero h1 span { font-size: .58em; font-weight: 400; letter-spacing: -.025em; white-space: nowrap; }
     .ds-hero-lead { margin-block: 1.6rem 2rem; max-width: 31rem; font-size: clamp(1.1rem, 1.55vw, 1.25rem); }
-    .ds-hero-actions .btn { min-height: 3rem; font-size: 1rem; gap: .8rem; }
-    .ds-jump-bar { margin-top: 2.75rem; font-size: .9rem; gap: .75rem 1.25rem; }
-    .ds-jump-num { font-size: .75rem; color: var(--color-text-muted); margin-right: .28rem; }
+    .ds-jump-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.75rem;
+      border-top: 1px solid var(--color-border);
+      padding-block: .75rem;
+    }
+    #page-index {
+      grid-column: 1 / -1;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      align-self: center;
+    }
+    .ds-jump-bar a {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 3rem;
+      color: var(--color-brand);
+      font-size: 1rem;
+      text-underline-offset: .22em;
+    }
+    .ds-jump-num { font-size: .8rem; color: var(--color-text-muted); }
+    .ds-jump-bar a::after {
+      content: "";
+      flex: none;
+      width: .75rem;
+      height: .95rem;
+      margin-left: auto;
+      background: currentColor;
+      clip-path: polygon(44% 0, 56% 0, 56% 80%, 90% 53%, 100% 60%, 50% 100%, 0 60%, 10% 53%, 44% 80%);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ds-jump-bar a::after { transition: transform 150ms ease-out; }
+      .ds-jump-bar a:is(:hover, :focus-visible)::after { transform: translateY(3px); }
+    }
+    @media (min-width: 56em) {
+      .ds-hero-visual { grid-area: 1 / 2; }
+      .ds-jump-bar { grid-column: 1 / -1; grid-template-columns: auto repeat(4, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); }
+      #page-index { grid-column: auto; }
+    }
+    @media (max-width: 24em) {
+      .ds-jump-bar { grid-template-columns: 1fr; }
+    }
     .ds-hero-art { position: relative; aspect-ratio: 1.15; overflow: clip; }
     .book-contours {
       position: absolute;
@@ -444,50 +485,106 @@
       transform: translateY(-50%);
       pointer-events: none;
     }
-    .ds-hero-facts { justify-content: center; font-size: .94rem; margin-top: 1rem; }
+    .ds-hero-facts { align-items: start; gap: 1rem 2rem; font-size: 1rem; }
     .ds-fact-label { display: block; color: var(--color-text-muted); font-size: .82rem; margin-bottom: .15rem; }
 
     /* Group related information with spacing and shared baselines. */
     .ds-services, .ds-featured, .ds-idrl { padding-block: var(--section-space); }
     .section-head, .featured-grid, .idrl-banner { display: grid; gap: 1.5rem; align-items: end; }
-    .services-grid, .idrl-features {
+    .idrl-features {
       display: grid;
       gap: 3rem;
       margin-top: clamp(2.5rem, 5vw, 4.5rem);
     }
-    .service-cell { position: relative; isolation: isolate; padding-top: 1.25rem; }
-    .service-cell::before {
+    /* Service directory. Each disclosure can stay open for comparison. */
+    .ds-services .container {
+      display: grid;
+      gap: 2rem;
+      align-items: start;
+    }
+    .ds-services .section-head {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 60em) {
+      .ds-services .container { grid-template-columns: 34% minmax(0, 1fr); gap: 6%; }
+      .ds-services .section-head { position: sticky; top: 2rem; }
+      .ds-services h2 { font-size: clamp(2rem, 3.1vw, 2.6rem); }
+    }
+    .service-directory {
+      --inset: clamp(1rem, 2.3vw, 2rem);
+      border-top: 1px solid var(--color-border);
+    }
+    .service-directory details { border-bottom: 1px solid var(--color-border); }
+    .service-directory summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.25rem var(--inset);
+      color: var(--color-text);
+    }
+    .service-directory summary::-webkit-details-marker { display: none; }
+    .service-directory h3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: clamp(1.125rem, 1rem + .55vw, 1.5rem);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .service-directory h3::after {
       content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 2rem;
-      height: 2px;
-      background: var(--color-border);
-      transform-origin: left;
+      flex: none;
+      width: 1.125rem;
+      height: 1.125rem;
+      background: var(--color-brand);
+      clip-path: polygon(0 45%, 45% 45%, 45% 0, 55% 0, 55% 45%, 100% 45%, 100% 55%, 55% 55%, 55% 100%, 45% 100%, 45% 55%, 0 55%);
     }
-    @media (hover: hover) {
-      .service-cell::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: -2rem -1rem 0;
-        background: radial-gradient(ellipse 50% 46% at 50% 46%, var(--color-brand-tint), transparent);
-        opacity: 0;
-        pointer-events: none;
+    .service-directory summary:hover { background: var(--color-brand-tint); color: var(--color-brand); }
+    .service-directory summary:focus-visible { outline: 3px solid currentColor; outline-offset: -5px; }
+    .service-directory details[open]:not(.closing) {
+      background: #291343;
+      color: white;
+      border-color: white;
+    }
+    .service-directory details[open]:not(.closing) summary {
+      color: inherit;
+      background: transparent;
+    }
+    .service-directory details[open]:not(.closing) h3::after {
+      clip-path: polygon(0 45%, 45% 45%, 45% 45%, 55% 45%, 55% 45%, 100% 45%, 100% 55%, 55% 55%, 55% 55%, 45% 55%, 45% 55%, 0 55%);
+      background: currentColor;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .service-directory details { overflow: clip; }
+      .service-directory details.closing p,
+      .service-directory details.closing .service-features { opacity: 0; }
+      .service-directory p, .service-directory .service-features { transition: opacity 100ms ease-out; }
+      .service-directory h3::after { transition: clip-path 150ms ease-out, background-color 150ms; }
+      .service-directory details, .service-directory summary {
+        transition: background-color 150ms ease-out, color 150ms ease-out;
       }
-      .service-cell:hover::before { background: var(--color-brand); transform: scaleX(2); }
-      .service-cell:hover::after { opacity: 1; }
-      .service-cell:hover .service-features li::before { color: var(--color-brand); }
     }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .service-cell::before { transition: transform 120ms ease-out, background-color 120ms ease-out; }
-      .service-cell::after { transition: opacity 120ms ease-out; }
+    .service-directory p {
+      margin-inline: var(--inset);
+      max-width: 52ch;
+      font-size: 1rem;
+      color: var(--color-on-brand-muted);
     }
-    .service-cell p, .idrl-feature p { margin-top: .7rem; font-size: 1rem; }
-    .service-features { margin-top: 1rem; font-size: var(--text-sm); line-height: 1.85; }
-    .service-features li { display: flex; align-items: baseline; gap: .65rem; }
-    .service-features li::before { content: "–"; color: var(--color-border-strong); }
+    .service-features {
+      margin: 1.25rem var(--inset) 0;
+      padding: 1rem 0 1.5rem 1.2rem;
+      border-top: 1px solid #68547f;
+      list-style: square;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    .service-features li::marker { color: #d9b4ff; }
+    @media (forced-colors: active) {
+      .service-directory h3::after { forced-color-adjust: none; background: ButtonText; }
+    }
+    .idrl-feature p { margin-top: .7rem; font-size: 1rem; }
     .ds-featured { background: var(--color-surface); }
     .featured-grid, .idrl-banner { align-items: center; }
     .featured-copy p, .idrl-banner p { margin-top: 1.25rem; max-width: 42rem; }
@@ -496,7 +593,7 @@
     .featured-figure figcaption span { display: block; }
     .idrl-features { border-top: 1px solid var(--color-border); padding-top: 2.5rem; }
     @media (min-width: 40em) {
-      .services-grid, .idrl-features { grid-template-columns: repeat(2, 1fr); }
+      .idrl-features { grid-template-columns: repeat(2, 1fr); }
     }
     @media (min-width: 56em) {
       .ds-hero-grid { grid-template-columns: 1.2fr 1fr; }
@@ -505,24 +602,20 @@
       .idrl-banner { grid-template-columns: 1fr auto; }
     }
     @media (min-width: 64em) {
-      .services-grid { grid-template-columns: repeat(3, 1fr); }
       .idrl-features { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 55.99em) {
       .ds-hero-visual { width: min(100%, 25rem); justify-self: center; }
       .ds-hero h1 { max-width: 8em; }
-      .ds-hero-facts { column-gap: 1rem; font-size: .84rem; }
-      .ds-jump-bar { margin-top: 2rem; }
+      .ds-hero-facts { column-gap: 1rem; font-size: .94rem; }
+      .ds-hero-visual { margin-block: -1.5rem 1rem; }
       .featured-grid { gap: 2.5rem; }
-      .services-grid, .idrl-features { gap: 2rem; }
+      .idrl-features { gap: 2rem; }
     }
 
     @media (max-width: 31em) {
-      .ds-jump-bar { display: grid; grid-template-columns: 1fr 1fr; }
-      .ds-hero-actions { gap: 1rem; }
-      .ds-hero-actions .btn { font-size: var(--text-sm); }
-      .ds-hero-actions .btn-primary { padding-inline: 1rem; }
-      .ds-hero-actions .btn-secondary i { display: none; }
+      .ds-jump-bar { column-gap: 1rem; }
+      .ds-jump-bar a { gap: .35rem; font-size: .94rem; }
       .breadcrumbs ol { column-gap: .4rem; font-size: .75rem; }
       .breadcrumbs li + li::before { margin-right: .4rem; }
     }
@@ -802,25 +895,27 @@
             <p class="ds-hero-lead">
               Advanced digital research tools and methodologies that transform how scholars approach data, discovery, and academic publishing in the digital age.
             </p>
-            <div class="ds-hero-actions">
-              <a class="btn btn-primary" href="#services">
-                Explore Services
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
-              <a class="btn btn-secondary" href="#idrl">
-                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
-                Visit IDRL
-              </a>
+            <div class="ds-hero-facts">
+              <div>
+                <span class="ds-fact-label">Space</span>
+                <span class="ds-fact-value">IDRL · Library 5th Floor</span>
+              </div>
+              <div>
+                <span class="ds-fact-label">Reservations</span>
+                <span class="ds-fact-value">3 days in advance</span>
+              </div>
             </div>
-            <nav class="ds-jump-bar" aria-label="On this page">
-              <a href="#services"><span class="ds-jump-num">01</span> Services</a>
-              <a href="#approach"><span class="ds-jump-num">02</span> Approach</a>
-              <a href="#idrl"><span class="ds-jump-num">03</span> IDRL Lab</a>
-              <a href="#consult"><span class="ds-jump-num">04</span> Consultations</a>
-            </nav>
           </div>
 
-          <aside class="ds-hero-visual" aria-label="Digital Scholarship overview">
+          <nav class="ds-jump-bar" aria-labelledby="page-index">
+            <span id="page-index">On this page</span>
+            <a href="#services"><span class="ds-jump-num">01</span> Services</a>
+            <a href="#approach"><span class="ds-jump-num">02</span> Approach</a>
+            <a href="#idrl"><span class="ds-jump-num">03</span> IDRL Lab</a>
+            <a href="#consult"><span class="ds-jump-num">04</span> Consultations</a>
+          </nav>
+
+          <div class="ds-hero-visual">
             <div class="ds-hero-art">
               <svg class="book-contours" viewBox="0 0 500 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8">
                 <defs>
@@ -833,22 +928,12 @@
               </svg>
               <img src="/assets/services/digital-scholarship.png" alt="Digital Scholarship illustration showing an open book with binary data" width="512" height="512" />
             </div>
-            <div class="ds-hero-facts">
-              <div>
-                <span class="ds-fact-label">Space</span>
-                <span class="ds-fact-value">IDRL · Library 5th Floor</span>
-              </div>
-              <div>
-                <span class="ds-fact-label">Reservations</span>
-                <span class="ds-fact-value">3 days in advance</span>
-              </div>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Services Matrix (#services) -->
+    <!-- 2. Service directory (#services) -->
     <section class="ds-services" id="services" aria-labelledby="services-heading">
       <div class="container">
         <header class="section-head">
@@ -861,72 +946,72 @@
           </p>
         </header>
 
-        <div class="services-grid">
+        <div class="service-directory">
           <!-- 01 -->
-          <article class="service-cell">
-            <h3>Digital Mapping &amp; GIS</h3>
+          <details open>
+            <summary><h3>Digital Mapping &amp; GIS</h3></summary>
             <p>Create interactive maps and perform spatial analysis with advanced Geographic Information Systems.</p>
             <ul class="service-features">
               <li><span>Interactive map creation</span></li>
               <li><span>Spatial data analysis</span></li>
               <li><span>Geographic visualization</span></li>
             </ul>
-          </article>
+          </details>
 
           <!-- 02 -->
-          <article class="service-cell">
-            <h3>Data Management &amp; Archiving</h3>
+          <details>
+            <summary><h3>Data Management &amp; Archiving</h3></summary>
             <p>Organize, preserve, and share your research data with robust management and archiving solutions.</p>
             <ul class="service-features">
               <li><span>Data organization systems</span></li>
               <li><span>Long-term preservation</span></li>
               <li><span>Metadata standards</span></li>
             </ul>
-          </article>
+          </details>
 
           <!-- 03 -->
-          <article class="service-cell">
-            <h3>Digital Publishing</h3>
+          <details>
+            <summary><h3>Digital Publishing</h3></summary>
             <p>Transform traditional publishing with interactive digital formats and multimedia integration.</p>
             <ul class="service-features">
               <li><span>Interactive publications</span></li>
               <li><span>Multimedia integration</span></li>
               <li><span>Open access platforms</span></li>
             </ul>
-          </article>
+          </details>
 
           <!-- 04 -->
-          <article class="service-cell">
-            <h3>LMS &amp; CMS Platforms</h3>
+          <details>
+            <summary><h3>LMS &amp; CMS Platforms</h3></summary>
             <p>Integrate advanced technologies into classroom instruction with specialized platform solutions.</p>
             <ul class="service-features">
               <li><span>Learning management systems</span></li>
               <li><span>Content management</span></li>
               <li><span>Educational technology</span></li>
             </ul>
-          </article>
+          </details>
 
           <!-- 05 -->
-          <article class="service-cell">
-            <h3>Digital Storytelling</h3>
+          <details>
+            <summary><h3>Digital Storytelling</h3></summary>
             <p>Craft compelling narratives using multimedia elements and interactive digital formats.</p>
             <ul class="service-features">
               <li><span>Narrative design</span></li>
               <li><span>Multimedia storytelling</span></li>
               <li><span>Interactive presentations</span></li>
             </ul>
-          </article>
+          </details>
 
           <!-- 06 -->
-          <article class="service-cell">
-            <h3>Workshops &amp; Consultations</h3>
+          <details>
+            <summary><h3>Workshops &amp; Consultations</h3></summary>
             <p>Expert guidance and training to help you leverage digital scholarship tools effectively.</p>
             <ul class="service-features">
               <li><span>One-on-one consultations</span></li>
               <li><span>Group workshops</span></li>
               <li><span>Tool evaluations</span></li>
             </ul>
-          </article>
+          </details>
         </div>
       </div>
     </section>
@@ -1114,6 +1199,34 @@
 
   <script>
     (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      document.querySelectorAll('.service-directory details').forEach(details => {
+        const summary = details.querySelector('summary');
+        let animation;
+        summary.addEventListener('click', event => {
+          if (!details.animate || reducedMotion.matches) return;
+          event.preventDefault();
+
+          // Start at the current height so a second click can reverse mid-motion.
+          const start = details.getBoundingClientRect().height;
+          const opening = !details.open || details.classList.contains('closing');
+          animation?.cancel();
+          details.classList.toggle('closing', !opening);
+          details.open = opening;
+          const end = details.getBoundingClientRect().height;
+          // Keep the contents rendered until the closing transition finishes.
+          details.open = true;
+          animation = details.animate(
+            [{ height: start + 'px' }, { height: end + 'px' }],
+            { duration: opening ? 220 : 170, easing: 'cubic-bezier(.2, .75, .25, 1)' }
+          );
+          animation.onfinish = () => {
+            details.open = opening;
+            details.classList.remove('closing');
+          };
+        });
+      });
+
       var navToggle = document.getElementById('navToggle');
       var primaryNav = document.getElementById('primaryNav');
       if (navToggle && primaryNav) {

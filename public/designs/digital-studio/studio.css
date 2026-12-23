@@ -1,11 +1,22 @@
 body .designs-nav { font-family: var(--font-sans); }
-main { --ink: #39244e; --lilac: #d8b7ff; color: var(--ink); }
+.legacy-header, main { --ink: #39244e; }
+.header-bg, .studio { background: #f8f4ff; }
+.header-bg { min-height: 0; }
+.header-main, .nav-menu { background: transparent; }
+.header-nav { padding-block: .75rem; }
+.header-logo img { filter: brightness(0); }
+.nav-menu a, .nav-toggle { color: var(--ink); }
+.nav-toggle { border-color: #cab2e5; }
+.nav-menu a:hover, .nav-menu a[aria-current="page"] {
+  color: var(--color-brand);
+  border-bottom-color: currentColor;
+}
+main { --lilac: #d8b7ff; color: var(--ink); }
 main a { color: inherit; text-decoration: none; }
 main button { background: none; border: none; padding: 0; cursor: pointer; }
 main :is(a,button):focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .studio {
   overflow: clip;
-  background: radial-gradient(ellipse at var(--light-x,50%) var(--light-y,45%), white 12%, #f8f4ff 62%, #ece3fa);
   padding-bottom: 2rem;
 }
 .breadcrumbs ol { display: flex; gap: .65rem; flex-wrap: wrap; padding-top: 1.5rem; font-size: .8125rem; }

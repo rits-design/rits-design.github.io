@@ -4,7 +4,11 @@ import './designs.css'
 const pages = {
   home: {
     name: 'Home page',
-    versions: { v1: '/designs/home/mock_index.html', v2: '/designs/home/rits_landing.html' },
+    versions: {
+      v1: '/designs/home/mock_index.html',
+      v2: '/designs/home/rits_landing.html',
+      v3: '/designs/home/rits_landing_v3.html',
+    },
     children: ['digitalLearning', 'digitalScholarship', 'digitalStudio', 'emerging', 'spaces', 'aiGuidance', 'news'],
     site: [
       ['Data Services', '/data-services/'],
@@ -49,7 +53,10 @@ const pages = {
   spaces: { name: 'Interactive Spaces', versions: { v1: '/designs/interactive-spaces/interactive-spaces.html' } },
   aiGuidance: {
     name: 'AI Guidance',
-    versions: { v1: '/designs/ai-guidance/ai-guidance.html' },
+    versions: {
+      v1: '/designs/ai-guidance/ai-guidance.html',
+      v2: '/designs/ai-guidance/ai-guidance-v2.html',
+    },
     site: [
       ['AI Workshops', '/genai/workshops/'],
       ['NYU AI Policies & Resources', '/genai/nyu-ai-policies/'],
@@ -73,23 +80,21 @@ const pages = {
 const pageCount = Object.keys(pages).length
 const versionCount = Object.values(pages).reduce((sum, page) => sum + Object.keys(page.versions).length, 0)
 
-function preferredVersion(id, versions) {
-  try {
-    const saved = sessionStorage.getItem('rits-designs-ver:' + id)
-    if (Object.hasOwn(versions, saved)) return saved
-  } catch {}
+const thumbnails = import.meta.glob('../../assets/designs/*.webp', { eager: true, import: 'default' })
+
+function latestVersion(versions) {
   return Object.keys(versions).at(-1)
 }
 
 function PageNode({ id }) {
   const { name, versions } = pages[id]
   const [preview, setPreview] = useState(null)
-  const preferred = preferredVersion(id, versions)
-  const shown = preview || preferred
+  const latest = latestVersion(versions)
+  const shown = preview || latest
   return (
     <div className="map-node">
-      <a className="design-card" href={versions[preferred]} aria-label={name + ' ' + preferred}>
-        <img src={`/assets/designs/${id}-${shown}.webp`} width="480" height="260" alt="" />
+      <a className="design-card" href={versions[latest]} aria-label={name + ' ' + latest}>
+        <img src={thumbnails[`../../assets/designs/${id}-${shown}.webp`]} width="480" height="260" alt="" />
         <span>{name}</span>
       </a>
       <div className="map-versions" role="group" aria-label={name + ' versions'}>
@@ -116,7 +121,7 @@ function Branch({ id, showSite }) {
         <ul className="site-links" aria-label={name + ' related pages'}>
           {shared?.map(pageId => {
             const page = pages[pageId]
-            const version = preferredVersion(pageId, page.versions)
+            const version = latestVersion(page.versions)
             return (
               <li key={pageId}>
                 <a className="shared-page" href={page.versions[version]}>

@@ -5,8 +5,6 @@ const motion = matchMedia('(prefers-reduced-motion: no-preference) and (pointer:
 
 // Move the artwork independently so the links hold still under the pointer.
 function point(x, y) {
-  studio.style.setProperty('--light-x', (50 + 85 * x) + '%')
-  studio.style.setProperty('--light-y', (50 + 85 * y) + '%')
   stage.style.setProperty('--rx', -10 * y + 'deg')
   stage.style.setProperty('--ry', 14 * x + 'deg')
   props.forEach((prop, i) => {

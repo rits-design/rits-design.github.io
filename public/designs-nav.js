@@ -15,6 +15,10 @@
 
   // Page → version → standalone mock path
   const PAGES = {
+    aiGuidance: {
+      v1: '/designs/ai-guidance/ai-guidance.html',
+      v2: '/designs/ai-guidance/ai-guidance-v2.html',
+    },
     article: {
       v1: '/designs/news/rits_news_article(3).html',
       v2: '/designs/news/rits_news_article_v2.html',
@@ -31,6 +35,7 @@
     home: {
       v1: '/designs/home/mock_index.html',
       v2: '/designs/home/rits_landing.html',
+      v3: '/designs/home/rits_landing_v3.html',
     },
   }
 

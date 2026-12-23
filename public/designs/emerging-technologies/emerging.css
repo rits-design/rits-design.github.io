@@ -1,5 +1,10 @@
 body .designs-nav { font-family: var(--font-sans); }
-main { --night: #120d22; --ice: #96f6e2; }
+.legacy-header, main { --night: #120d22; --ice: #96f6e2; }
+.header-bg { min-height: 0; background: var(--night); }
+.header-main { background: transparent; }
+.header-nav { padding-block: .75rem; }
+.header-nav :focus-visible { outline-color: var(--ice); }
+.nav-menu a:hover, .nav-menu a[aria-current="page"] { border-bottom-color: var(--ice); }
 main h1, main h2, main h3 { letter-spacing: -.04em; line-height: 1.08; font-weight: 570; }
 main h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); }
 main h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -.025em; }
