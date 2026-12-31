@@ -18,6 +18,7 @@
   --color-brand: #57068C;
   --color-brand-strong: #3F0468;
   --color-brand-tint: #F4EEF9;
+  --color-brand-soft: #CA9FFF;
   --color-on-brand: #FFFFFF;
   --color-on-brand-muted: #E6D9F2;
   --color-bg: #FFFFFF;
@@ -28,6 +29,11 @@
   --color-text-muted: #55525F;
   --color-focus: var(--color-brand-strong);
   --color-placeholder: #2A1A3B;
+
+  --color-footer-bg: #220337;
+  --color-footer-legal-bg: rgba(0, 0, 0, 0.5);
+  --color-footer-divider: #3A3843;
+  --color-footer-legal-text: #D8D6DF;
 
   --font-sans: "Perstare", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-serif: "Perstare", Georgia, "Times New Roman", "Songti SC", serif;

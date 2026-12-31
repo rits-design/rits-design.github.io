@@ -2,6 +2,7 @@ export const colors = [
   { token: '--color-brand', value: '#57068C', note: 'NYU violet' },
   { token: '--color-brand-strong', value: '#3F0468', note: 'Hover / pressed / focus' },
   { token: '--color-brand-tint', value: '#F4EEF9', note: 'Soft violet surface' },
+  { token: '--color-brand-soft', value: '#CA9FFF', note: 'Light violet accents' },
   { token: '--color-on-brand', value: '#FFFFFF', note: 'Text on brand' },
   { token: '--color-on-brand-muted', value: '#E6D9F2', note: 'Secondary text on violet (≥ 7:1)' },
   { token: '--color-bg', value: '#FFFFFF', note: 'Page background' },
@@ -10,7 +11,12 @@ export const colors = [
   { token: '--color-border-strong', value: '#8A8596', note: 'Form-control borders (≥ 3:1)' },
   { token: '--color-text', value: '#1B1A20', note: 'Body text' },
   { token: '--color-text-muted', value: '#55525F', note: 'Secondary text (≥ 7:1 on white)' },
+  { token: '--color-focus', value: 'var(--color-brand-strong)', note: 'Foundation focus ring' },
   { token: '--color-placeholder', value: '#2A1A3B', note: 'Image fallback' },
+  { token: '--color-footer-bg', value: '#220337', note: 'Footer background' },
+  { token: '--color-footer-legal-bg', value: 'rgba(0, 0, 0, 0.5)', note: 'Footer legal background' },
+  { token: '--color-footer-divider', value: '#3A3843', note: 'Footer divider' },
+  { token: '--color-footer-legal-text', value: '#D8D6DF', note: 'Footer legal text' },
 ]
 
 export const typography = {
@@ -103,7 +109,7 @@ export function buildDesignMarkdown() {
   return [
     '# RITS Design Language',
     '',
-    'Shared foundation tokens from rits_home_v3, rits_news_2, and rits_news_article_v2.',
+    'Shared foundation tokens for the RITS design previews and Gatsby website.',
     '',
     '## Color',
     '',
