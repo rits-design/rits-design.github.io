@@ -36,6 +36,7 @@
       v1: '/designs/home/mock_index.html',
       v2: '/designs/home/rits_landing.html',
       v3: '/designs/home/rits_landing_v3.html',
+      v4: '/designs/home/rits_landing_v4.html',
     },
   }
 
